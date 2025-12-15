@@ -3,10 +3,13 @@ syntax = "proto3";
 package testchain.faucet;
 
 import "amino/amino.proto";
+import "cosmos_proto/cosmos.proto";
 import "gogoproto/gogo.proto";
 import "google/api/annotations.proto";
 import "cosmos/base/query/v1beta1/pagination.proto";
+import "cosmos/base/v1beta1/coin.proto";
 import "testchain/faucet/params.proto";
+import "testchain/faucet/faucet.proto";
 
 option go_package = "testchain/x/faucet/types";
 
@@ -19,10 +22,14 @@ service Query {
   
   }
   
-  // Queries a list of ByAddress items.
-  rpc ByAddress (QueryByAddressRequest) returns (QueryByAddressResponse) {
-    option (google.api.http).get = "/testchain/faucet/by_address/{address}";
+  // RequestsByAddress queries all requests made by a specific address.
+  rpc RequestsByAddress (QueryRequestsByAddressRequest) returns (QueryRequestsByAddressResponse) {
+    option (google.api.http).get = "/testchain/faucet/requests_by_address/{address}";
+  }
   
+  // FaucetBalance queries the balance of the faucet module account.
+  rpc FaucetBalance (QueryFaucetBalanceRequest) returns (QueryFaucetBalanceResponse) {
+    option (google.api.http).get = "/testchain/faucet/faucet_balance";
   }
 }
 // QueryParamsRequest is request type for the Query/Params RPC method.
@@ -35,9 +42,24 @@ message QueryParamsResponse {
   Params params = 1 [(gogoproto.nullable) = false, (amino.dont_omitempty) = true];
 }
 
-message QueryByAddressRequest {
-  string address = 1;
+// QueryRequestsByAddressRequest is request type for the Query/RequestsByAddress RPC method.
+message QueryRequestsByAddressRequest {
+  // address is the address to query requests for
+  string address = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
 }
 
-message QueryByAddressResponse {}
+// QueryRequestsByAddressResponse is response type for the Query/RequestsByAddress RPC method.
+message QueryRequestsByAddressResponse {
+  // state contains the address state including total received and all requests
+  AddressState state = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryFaucetBalanceRequest is request type for the Query/FaucetBalance RPC method.
+message QueryFaucetBalanceRequest {}
+
+// QueryFaucetBalanceResponse is response type for the Query/FaucetBalance RPC method.
+message QueryFaucetBalanceResponse {
+  // balance is the balance of the faucet module account
+  cosmos.base.v1beta1.Coin balance = 1 [(gogoproto.nullable) = false];
+}
 

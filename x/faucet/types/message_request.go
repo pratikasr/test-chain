@@ -20,5 +20,16 @@ func (msg *MsgRequest) ValidateBasic() error {
 	if err != nil {
 		return errorsmod.Wrapf(sdkerrors.ErrInvalidAddress, "invalid creator address (%s)", err)
 	}
+	if msg.Amount == 0 {
+		return errorsmod.Wrapf(sdkerrors.ErrInvalidRequest, "amount must be greater than zero")
+	}
 	return nil
+}
+
+func (msg *MsgRequest) GetSigners() []sdk.AccAddress {
+	creator, err := sdk.AccAddressFromBech32(msg.Creator)
+	if err != nil {
+		panic(err)
+	}
+	return []sdk.AccAddress{creator}
 }

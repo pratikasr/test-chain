@@ -1,0 +1,23 @@
+syntax = "proto3";
+package testchain.faucet;
+
+import "gogoproto/gogo.proto";
+
+option go_package = "testchain/x/faucet/types";
+
+// RequestRecord represents a single request made to the faucet.
+message RequestRecord {
+  // amount is the amount of tokens requested
+  uint64 amount = 1;
+  // height is the block height when the request was made
+  int64 height = 2;
+}
+
+// AddressState stores the state for a specific address.
+message AddressState {
+  // total_received is the total amount of tokens received by this address across all time
+  uint64 total_received = 1;
+  // requests is the list of all requests made by this address
+  repeated RequestRecord requests = 2 [(gogoproto.nullable) = false];
+}
+

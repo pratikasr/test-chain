@@ -18,13 +18,18 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					Short:     "Shows the parameters of the module",
 				},
 				{
-					RpcMethod:      "ByAddress",
-					Use:            "by-address [address]",
-					Short:          "Query byAddress",
+					RpcMethod:      "RequestsByAddress",
+					Use:            "requests [address]",
+					Short:          "Query requests made by an address",
+					Long:           "Query all requests made by a specific address, including total received and request history",
 					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "address"}},
 				},
-
-				// this line is used by ignite scaffolding # autocli/query
+				{
+					RpcMethod: "FaucetBalance",
+					Use:       "balance",
+					Short:     "Query the balance of the faucet module account",
+					Long:      "Query the current balance of the faucet module account in the default denom",
+				},
 			},
 		},
 		Tx: &autocliv1.ServiceCommandDescriptor{
@@ -38,10 +43,17 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 				{
 					RpcMethod:      "Request",
 					Use:            "request [amount]",
-					Short:          "Send a request tx",
+					Short:          "Request tokens from the faucet",
+					Long:           "Request tokens from the faucet. The amount is in u stake (micro stake). Example: request 1000000 (for 1 stake)",
 					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "amount"}},
 				},
-				// this line is used by ignite scaffolding # autocli/tx
+				{
+					RpcMethod:      "FundFaucet",
+					Use:            "fund-faucet [amount]",
+					Short:          "Fund the faucet module account",
+					Long:           "Send tokens to the faucet module account. Example: fund-faucet 1000000stake",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "amount"}},
+				},
 			},
 		},
 	}

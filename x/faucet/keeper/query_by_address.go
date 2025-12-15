@@ -10,15 +10,23 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-func (k Keeper) ByAddress(goCtx context.Context, req *types.QueryByAddressRequest) (*types.QueryByAddressResponse, error) {
+func (k Keeper) RequestsByAddress(goCtx context.Context, req *types.QueryRequestsByAddressRequest) (*types.QueryRequestsByAddressResponse, error) {
 	if req == nil {
 		return nil, status.Error(codes.InvalidArgument, "invalid request")
 	}
 
 	ctx := sdk.UnwrapSDKContext(goCtx)
 
-	// TODO: Process the query
-	_ = ctx
+	// Validate address
+	address, err := sdk.AccAddressFromBech32(req.Address)
+	if err != nil {
+		return nil, status.Error(codes.InvalidArgument, "invalid address")
+	}
 
-	return &types.QueryByAddressResponse{}, nil
+	// Get address state
+	state := k.GetAddressState(ctx, address)
+
+	return &types.QueryRequestsByAddressResponse{
+		State: state,
+	}, nil
 }

@@ -2,19 +2,20 @@
 package faucet
 
 import (
-	fmt "fmt"
-	io "io"
-	reflect "reflect"
-	sync "sync"
-
 	_ "cosmossdk.io/api/amino"
 	_ "cosmossdk.io/api/cosmos/base/query/v1beta1"
+	v1beta1 "cosmossdk.io/api/cosmos/base/v1beta1"
+	fmt "fmt"
+	_ "github.com/cosmos/cosmos-proto"
 	runtime "github.com/cosmos/cosmos-proto/runtime"
 	_ "github.com/cosmos/gogoproto/gogoproto"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoiface "google.golang.org/protobuf/runtime/protoiface"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	io "io"
+	reflect "reflect"
+	sync "sync"
 )
 
 var (
@@ -809,25 +810,25 @@ func (x *fastReflection_QueryParamsResponse) ProtoMethods() *protoiface.Methods 
 }
 
 var (
-	md_QueryByAddressRequest         protoreflect.MessageDescriptor
-	fd_QueryByAddressRequest_address protoreflect.FieldDescriptor
+	md_QueryRequestsByAddressRequest         protoreflect.MessageDescriptor
+	fd_QueryRequestsByAddressRequest_address protoreflect.FieldDescriptor
 )
 
 func init() {
 	file_testchain_faucet_query_proto_init()
-	md_QueryByAddressRequest = File_testchain_faucet_query_proto.Messages().ByName("QueryByAddressRequest")
-	fd_QueryByAddressRequest_address = md_QueryByAddressRequest.Fields().ByName("address")
+	md_QueryRequestsByAddressRequest = File_testchain_faucet_query_proto.Messages().ByName("QueryRequestsByAddressRequest")
+	fd_QueryRequestsByAddressRequest_address = md_QueryRequestsByAddressRequest.Fields().ByName("address")
 }
 
-var _ protoreflect.Message = (*fastReflection_QueryByAddressRequest)(nil)
+var _ protoreflect.Message = (*fastReflection_QueryRequestsByAddressRequest)(nil)
 
-type fastReflection_QueryByAddressRequest QueryByAddressRequest
+type fastReflection_QueryRequestsByAddressRequest QueryRequestsByAddressRequest
 
-func (x *QueryByAddressRequest) ProtoReflect() protoreflect.Message {
-	return (*fastReflection_QueryByAddressRequest)(x)
+func (x *QueryRequestsByAddressRequest) ProtoReflect() protoreflect.Message {
+	return (*fastReflection_QueryRequestsByAddressRequest)(x)
 }
 
-func (x *QueryByAddressRequest) slowProtoReflect() protoreflect.Message {
+func (x *QueryRequestsByAddressRequest) slowProtoReflect() protoreflect.Message {
 	mi := &file_testchain_faucet_query_proto_msgTypes[2]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -839,43 +840,43 @@ func (x *QueryByAddressRequest) slowProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-var _fastReflection_QueryByAddressRequest_messageType fastReflection_QueryByAddressRequest_messageType
-var _ protoreflect.MessageType = fastReflection_QueryByAddressRequest_messageType{}
+var _fastReflection_QueryRequestsByAddressRequest_messageType fastReflection_QueryRequestsByAddressRequest_messageType
+var _ protoreflect.MessageType = fastReflection_QueryRequestsByAddressRequest_messageType{}
 
-type fastReflection_QueryByAddressRequest_messageType struct{}
+type fastReflection_QueryRequestsByAddressRequest_messageType struct{}
 
-func (x fastReflection_QueryByAddressRequest_messageType) Zero() protoreflect.Message {
-	return (*fastReflection_QueryByAddressRequest)(nil)
+func (x fastReflection_QueryRequestsByAddressRequest_messageType) Zero() protoreflect.Message {
+	return (*fastReflection_QueryRequestsByAddressRequest)(nil)
 }
-func (x fastReflection_QueryByAddressRequest_messageType) New() protoreflect.Message {
-	return new(fastReflection_QueryByAddressRequest)
+func (x fastReflection_QueryRequestsByAddressRequest_messageType) New() protoreflect.Message {
+	return new(fastReflection_QueryRequestsByAddressRequest)
 }
-func (x fastReflection_QueryByAddressRequest_messageType) Descriptor() protoreflect.MessageDescriptor {
-	return md_QueryByAddressRequest
+func (x fastReflection_QueryRequestsByAddressRequest_messageType) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryRequestsByAddressRequest
 }
 
 // Descriptor returns message descriptor, which contains only the protobuf
 // type information for the message.
-func (x *fastReflection_QueryByAddressRequest) Descriptor() protoreflect.MessageDescriptor {
-	return md_QueryByAddressRequest
+func (x *fastReflection_QueryRequestsByAddressRequest) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryRequestsByAddressRequest
 }
 
 // Type returns the message type, which encapsulates both Go and protobuf
 // type information. If the Go type information is not needed,
 // it is recommended that the message descriptor be used instead.
-func (x *fastReflection_QueryByAddressRequest) Type() protoreflect.MessageType {
-	return _fastReflection_QueryByAddressRequest_messageType
+func (x *fastReflection_QueryRequestsByAddressRequest) Type() protoreflect.MessageType {
+	return _fastReflection_QueryRequestsByAddressRequest_messageType
 }
 
 // New returns a newly allocated and mutable empty message.
-func (x *fastReflection_QueryByAddressRequest) New() protoreflect.Message {
-	return new(fastReflection_QueryByAddressRequest)
+func (x *fastReflection_QueryRequestsByAddressRequest) New() protoreflect.Message {
+	return new(fastReflection_QueryRequestsByAddressRequest)
 }
 
 // Interface unwraps the message reflection interface and
 // returns the underlying ProtoMessage interface.
-func (x *fastReflection_QueryByAddressRequest) Interface() protoreflect.ProtoMessage {
-	return (*QueryByAddressRequest)(x)
+func (x *fastReflection_QueryRequestsByAddressRequest) Interface() protoreflect.ProtoMessage {
+	return (*QueryRequestsByAddressRequest)(x)
 }
 
 // Range iterates over every populated field in an undefined order,
@@ -883,10 +884,10 @@ func (x *fastReflection_QueryByAddressRequest) Interface() protoreflect.ProtoMes
 // Range returns immediately if f returns false.
 // While iterating, mutating operations may only be performed
 // on the current field descriptor.
-func (x *fastReflection_QueryByAddressRequest) Range(f func(protoreflect.FieldDescriptor, protoreflect.Value) bool) {
+func (x *fastReflection_QueryRequestsByAddressRequest) Range(f func(protoreflect.FieldDescriptor, protoreflect.Value) bool) {
 	if x.Address != "" {
 		value := protoreflect.ValueOfString(x.Address)
-		if !f(fd_QueryByAddressRequest_address, value) {
+		if !f(fd_QueryRequestsByAddressRequest_address, value) {
 			return
 		}
 	}
@@ -903,15 +904,15 @@ func (x *fastReflection_QueryByAddressRequest) Range(f func(protoreflect.FieldDe
 // In other cases (aside from the nullable cases above),
 // a proto3 scalar field is populated if it contains a non-zero value, and
 // a repeated field is populated if it is non-empty.
-func (x *fastReflection_QueryByAddressRequest) Has(fd protoreflect.FieldDescriptor) bool {
+func (x *fastReflection_QueryRequestsByAddressRequest) Has(fd protoreflect.FieldDescriptor) bool {
 	switch fd.FullName() {
-	case "testchain.faucet.QueryByAddressRequest.address":
+	case "testchain.faucet.QueryRequestsByAddressRequest.address":
 		return x.Address != ""
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressRequest"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressRequest"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressRequest does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressRequest does not contain field %s", fd.FullName()))
 	}
 }
 
@@ -921,15 +922,15 @@ func (x *fastReflection_QueryByAddressRequest) Has(fd protoreflect.FieldDescript
 // associated with the given field number.
 //
 // Clear is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressRequest) Clear(fd protoreflect.FieldDescriptor) {
+func (x *fastReflection_QueryRequestsByAddressRequest) Clear(fd protoreflect.FieldDescriptor) {
 	switch fd.FullName() {
-	case "testchain.faucet.QueryByAddressRequest.address":
+	case "testchain.faucet.QueryRequestsByAddressRequest.address":
 		x.Address = ""
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressRequest"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressRequest"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressRequest does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressRequest does not contain field %s", fd.FullName()))
 	}
 }
 
@@ -939,16 +940,16 @@ func (x *fastReflection_QueryByAddressRequest) Clear(fd protoreflect.FieldDescri
 // the default value of a bytes scalar is guaranteed to be a copy.
 // For unpopulated composite types, it returns an empty, read-only view
 // of the value; to obtain a mutable reference, use Mutable.
-func (x *fastReflection_QueryByAddressRequest) Get(descriptor protoreflect.FieldDescriptor) protoreflect.Value {
+func (x *fastReflection_QueryRequestsByAddressRequest) Get(descriptor protoreflect.FieldDescriptor) protoreflect.Value {
 	switch descriptor.FullName() {
-	case "testchain.faucet.QueryByAddressRequest.address":
+	case "testchain.faucet.QueryRequestsByAddressRequest.address":
 		value := x.Address
 		return protoreflect.ValueOfString(value)
 	default:
 		if descriptor.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressRequest"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressRequest"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressRequest does not contain field %s", descriptor.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressRequest does not contain field %s", descriptor.FullName()))
 	}
 }
 
@@ -962,15 +963,15 @@ func (x *fastReflection_QueryByAddressRequest) Get(descriptor protoreflect.Field
 // empty, read-only value, then it panics.
 //
 // Set is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressRequest) Set(fd protoreflect.FieldDescriptor, value protoreflect.Value) {
+func (x *fastReflection_QueryRequestsByAddressRequest) Set(fd protoreflect.FieldDescriptor, value protoreflect.Value) {
 	switch fd.FullName() {
-	case "testchain.faucet.QueryByAddressRequest.address":
+	case "testchain.faucet.QueryRequestsByAddressRequest.address":
 		x.Address = value.Interface().(string)
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressRequest"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressRequest"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressRequest does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressRequest does not contain field %s", fd.FullName()))
 	}
 }
 
@@ -984,40 +985,40 @@ func (x *fastReflection_QueryByAddressRequest) Set(fd protoreflect.FieldDescript
 // It panics if the field does not contain a composite type.
 //
 // Mutable is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressRequest) Mutable(fd protoreflect.FieldDescriptor) protoreflect.Value {
+func (x *fastReflection_QueryRequestsByAddressRequest) Mutable(fd protoreflect.FieldDescriptor) protoreflect.Value {
 	switch fd.FullName() {
-	case "testchain.faucet.QueryByAddressRequest.address":
-		panic(fmt.Errorf("field address of message testchain.faucet.QueryByAddressRequest is not mutable"))
+	case "testchain.faucet.QueryRequestsByAddressRequest.address":
+		panic(fmt.Errorf("field address of message testchain.faucet.QueryRequestsByAddressRequest is not mutable"))
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressRequest"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressRequest"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressRequest does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressRequest does not contain field %s", fd.FullName()))
 	}
 }
 
 // NewField returns a new value that is assignable to the field
 // for the given descriptor. For scalars, this returns the default value.
 // For lists, maps, and messages, this returns a new, empty, mutable value.
-func (x *fastReflection_QueryByAddressRequest) NewField(fd protoreflect.FieldDescriptor) protoreflect.Value {
+func (x *fastReflection_QueryRequestsByAddressRequest) NewField(fd protoreflect.FieldDescriptor) protoreflect.Value {
 	switch fd.FullName() {
-	case "testchain.faucet.QueryByAddressRequest.address":
+	case "testchain.faucet.QueryRequestsByAddressRequest.address":
 		return protoreflect.ValueOfString("")
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressRequest"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressRequest"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressRequest does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressRequest does not contain field %s", fd.FullName()))
 	}
 }
 
 // WhichOneof reports which field within the oneof is populated,
 // returning nil if none are populated.
 // It panics if the oneof descriptor does not belong to this message.
-func (x *fastReflection_QueryByAddressRequest) WhichOneof(d protoreflect.OneofDescriptor) protoreflect.FieldDescriptor {
+func (x *fastReflection_QueryRequestsByAddressRequest) WhichOneof(d protoreflect.OneofDescriptor) protoreflect.FieldDescriptor {
 	switch d.FullName() {
 	default:
-		panic(fmt.Errorf("%s is not a oneof field in testchain.faucet.QueryByAddressRequest", d.FullName()))
+		panic(fmt.Errorf("%s is not a oneof field in testchain.faucet.QueryRequestsByAddressRequest", d.FullName()))
 	}
 	panic("unreachable")
 }
@@ -1025,7 +1026,7 @@ func (x *fastReflection_QueryByAddressRequest) WhichOneof(d protoreflect.OneofDe
 // GetUnknown retrieves the entire list of unknown fields.
 // The caller may only mutate the contents of the RawFields
 // if the mutated bytes are stored back into the message with SetUnknown.
-func (x *fastReflection_QueryByAddressRequest) GetUnknown() protoreflect.RawFields {
+func (x *fastReflection_QueryRequestsByAddressRequest) GetUnknown() protoreflect.RawFields {
 	return x.unknownFields
 }
 
@@ -1036,7 +1037,7 @@ func (x *fastReflection_QueryByAddressRequest) GetUnknown() protoreflect.RawFiel
 // An empty RawFields may be passed to clear the fields.
 //
 // SetUnknown is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressRequest) SetUnknown(fields protoreflect.RawFields) {
+func (x *fastReflection_QueryRequestsByAddressRequest) SetUnknown(fields protoreflect.RawFields) {
 	x.unknownFields = fields
 }
 
@@ -1048,7 +1049,7 @@ func (x *fastReflection_QueryByAddressRequest) SetUnknown(fields protoreflect.Ra
 // message type, but the details are implementation dependent.
 // Validity is not part of the protobuf data model, and may not
 // be preserved in marshaling or other operations.
-func (x *fastReflection_QueryByAddressRequest) IsValid() bool {
+func (x *fastReflection_QueryRequestsByAddressRequest) IsValid() bool {
 	return x != nil
 }
 
@@ -1058,9 +1059,9 @@ func (x *fastReflection_QueryByAddressRequest) IsValid() bool {
 // The returned methods type is identical to
 // "google.golang.org/protobuf/runtime/protoiface".Methods.
 // Consult the protoiface package documentation for details.
-func (x *fastReflection_QueryByAddressRequest) ProtoMethods() *protoiface.Methods {
+func (x *fastReflection_QueryRequestsByAddressRequest) ProtoMethods() *protoiface.Methods {
 	size := func(input protoiface.SizeInput) protoiface.SizeOutput {
-		x := input.Message.Interface().(*QueryByAddressRequest)
+		x := input.Message.Interface().(*QueryRequestsByAddressRequest)
 		if x == nil {
 			return protoiface.SizeOutput{
 				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
@@ -1086,7 +1087,7 @@ func (x *fastReflection_QueryByAddressRequest) ProtoMethods() *protoiface.Method
 	}
 
 	marshal := func(input protoiface.MarshalInput) (protoiface.MarshalOutput, error) {
-		x := input.Message.Interface().(*QueryByAddressRequest)
+		x := input.Message.Interface().(*QueryRequestsByAddressRequest)
 		if x == nil {
 			return protoiface.MarshalOutput{
 				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
@@ -1123,7 +1124,7 @@ func (x *fastReflection_QueryByAddressRequest) ProtoMethods() *protoiface.Method
 		}, nil
 	}
 	unmarshal := func(input protoiface.UnmarshalInput) (protoiface.UnmarshalOutput, error) {
-		x := input.Message.Interface().(*QueryByAddressRequest)
+		x := input.Message.Interface().(*QueryRequestsByAddressRequest)
 		if x == nil {
 			return protoiface.UnmarshalOutput{
 				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
@@ -1155,10 +1156,10 @@ func (x *fastReflection_QueryByAddressRequest) ProtoMethods() *protoiface.Method
 			fieldNum := int32(wire >> 3)
 			wireType := int(wire & 0x7)
 			if wireType == 4 {
-				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryByAddressRequest: wiretype end group for non-group")
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryRequestsByAddressRequest: wiretype end group for non-group")
 			}
 			if fieldNum <= 0 {
-				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryByAddressRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryRequestsByAddressRequest: illegal tag %d (wire type %d)", fieldNum, wire)
 			}
 			switch fieldNum {
 			case 1:
@@ -1229,23 +1230,25 @@ func (x *fastReflection_QueryByAddressRequest) ProtoMethods() *protoiface.Method
 }
 
 var (
-	md_QueryByAddressResponse protoreflect.MessageDescriptor
+	md_QueryRequestsByAddressResponse       protoreflect.MessageDescriptor
+	fd_QueryRequestsByAddressResponse_state protoreflect.FieldDescriptor
 )
 
 func init() {
 	file_testchain_faucet_query_proto_init()
-	md_QueryByAddressResponse = File_testchain_faucet_query_proto.Messages().ByName("QueryByAddressResponse")
+	md_QueryRequestsByAddressResponse = File_testchain_faucet_query_proto.Messages().ByName("QueryRequestsByAddressResponse")
+	fd_QueryRequestsByAddressResponse_state = md_QueryRequestsByAddressResponse.Fields().ByName("state")
 }
 
-var _ protoreflect.Message = (*fastReflection_QueryByAddressResponse)(nil)
+var _ protoreflect.Message = (*fastReflection_QueryRequestsByAddressResponse)(nil)
 
-type fastReflection_QueryByAddressResponse QueryByAddressResponse
+type fastReflection_QueryRequestsByAddressResponse QueryRequestsByAddressResponse
 
-func (x *QueryByAddressResponse) ProtoReflect() protoreflect.Message {
-	return (*fastReflection_QueryByAddressResponse)(x)
+func (x *QueryRequestsByAddressResponse) ProtoReflect() protoreflect.Message {
+	return (*fastReflection_QueryRequestsByAddressResponse)(x)
 }
 
-func (x *QueryByAddressResponse) slowProtoReflect() protoreflect.Message {
+func (x *QueryRequestsByAddressResponse) slowProtoReflect() protoreflect.Message {
 	mi := &file_testchain_faucet_query_proto_msgTypes[3]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1257,43 +1260,43 @@ func (x *QueryByAddressResponse) slowProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-var _fastReflection_QueryByAddressResponse_messageType fastReflection_QueryByAddressResponse_messageType
-var _ protoreflect.MessageType = fastReflection_QueryByAddressResponse_messageType{}
+var _fastReflection_QueryRequestsByAddressResponse_messageType fastReflection_QueryRequestsByAddressResponse_messageType
+var _ protoreflect.MessageType = fastReflection_QueryRequestsByAddressResponse_messageType{}
 
-type fastReflection_QueryByAddressResponse_messageType struct{}
+type fastReflection_QueryRequestsByAddressResponse_messageType struct{}
 
-func (x fastReflection_QueryByAddressResponse_messageType) Zero() protoreflect.Message {
-	return (*fastReflection_QueryByAddressResponse)(nil)
+func (x fastReflection_QueryRequestsByAddressResponse_messageType) Zero() protoreflect.Message {
+	return (*fastReflection_QueryRequestsByAddressResponse)(nil)
 }
-func (x fastReflection_QueryByAddressResponse_messageType) New() protoreflect.Message {
-	return new(fastReflection_QueryByAddressResponse)
+func (x fastReflection_QueryRequestsByAddressResponse_messageType) New() protoreflect.Message {
+	return new(fastReflection_QueryRequestsByAddressResponse)
 }
-func (x fastReflection_QueryByAddressResponse_messageType) Descriptor() protoreflect.MessageDescriptor {
-	return md_QueryByAddressResponse
+func (x fastReflection_QueryRequestsByAddressResponse_messageType) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryRequestsByAddressResponse
 }
 
 // Descriptor returns message descriptor, which contains only the protobuf
 // type information for the message.
-func (x *fastReflection_QueryByAddressResponse) Descriptor() protoreflect.MessageDescriptor {
-	return md_QueryByAddressResponse
+func (x *fastReflection_QueryRequestsByAddressResponse) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryRequestsByAddressResponse
 }
 
 // Type returns the message type, which encapsulates both Go and protobuf
 // type information. If the Go type information is not needed,
 // it is recommended that the message descriptor be used instead.
-func (x *fastReflection_QueryByAddressResponse) Type() protoreflect.MessageType {
-	return _fastReflection_QueryByAddressResponse_messageType
+func (x *fastReflection_QueryRequestsByAddressResponse) Type() protoreflect.MessageType {
+	return _fastReflection_QueryRequestsByAddressResponse_messageType
 }
 
 // New returns a newly allocated and mutable empty message.
-func (x *fastReflection_QueryByAddressResponse) New() protoreflect.Message {
-	return new(fastReflection_QueryByAddressResponse)
+func (x *fastReflection_QueryRequestsByAddressResponse) New() protoreflect.Message {
+	return new(fastReflection_QueryRequestsByAddressResponse)
 }
 
 // Interface unwraps the message reflection interface and
 // returns the underlying ProtoMessage interface.
-func (x *fastReflection_QueryByAddressResponse) Interface() protoreflect.ProtoMessage {
-	return (*QueryByAddressResponse)(x)
+func (x *fastReflection_QueryRequestsByAddressResponse) Interface() protoreflect.ProtoMessage {
+	return (*QueryRequestsByAddressResponse)(x)
 }
 
 // Range iterates over every populated field in an undefined order,
@@ -1301,7 +1304,13 @@ func (x *fastReflection_QueryByAddressResponse) Interface() protoreflect.ProtoMe
 // Range returns immediately if f returns false.
 // While iterating, mutating operations may only be performed
 // on the current field descriptor.
-func (x *fastReflection_QueryByAddressResponse) Range(f func(protoreflect.FieldDescriptor, protoreflect.Value) bool) {
+func (x *fastReflection_QueryRequestsByAddressResponse) Range(f func(protoreflect.FieldDescriptor, protoreflect.Value) bool) {
+	if x.State != nil {
+		value := protoreflect.ValueOfMessage(x.State.ProtoReflect())
+		if !f(fd_QueryRequestsByAddressResponse_state, value) {
+			return
+		}
+	}
 }
 
 // Has reports whether a field is populated.
@@ -1315,13 +1324,15 @@ func (x *fastReflection_QueryByAddressResponse) Range(f func(protoreflect.FieldD
 // In other cases (aside from the nullable cases above),
 // a proto3 scalar field is populated if it contains a non-zero value, and
 // a repeated field is populated if it is non-empty.
-func (x *fastReflection_QueryByAddressResponse) Has(fd protoreflect.FieldDescriptor) bool {
+func (x *fastReflection_QueryRequestsByAddressResponse) Has(fd protoreflect.FieldDescriptor) bool {
 	switch fd.FullName() {
+	case "testchain.faucet.QueryRequestsByAddressResponse.state":
+		return x.State != nil
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressResponse"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressResponse"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressResponse does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressResponse does not contain field %s", fd.FullName()))
 	}
 }
 
@@ -1331,13 +1342,15 @@ func (x *fastReflection_QueryByAddressResponse) Has(fd protoreflect.FieldDescrip
 // associated with the given field number.
 //
 // Clear is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressResponse) Clear(fd protoreflect.FieldDescriptor) {
+func (x *fastReflection_QueryRequestsByAddressResponse) Clear(fd protoreflect.FieldDescriptor) {
 	switch fd.FullName() {
+	case "testchain.faucet.QueryRequestsByAddressResponse.state":
+		x.State = nil
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressResponse"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressResponse"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressResponse does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressResponse does not contain field %s", fd.FullName()))
 	}
 }
 
@@ -1347,13 +1360,16 @@ func (x *fastReflection_QueryByAddressResponse) Clear(fd protoreflect.FieldDescr
 // the default value of a bytes scalar is guaranteed to be a copy.
 // For unpopulated composite types, it returns an empty, read-only view
 // of the value; to obtain a mutable reference, use Mutable.
-func (x *fastReflection_QueryByAddressResponse) Get(descriptor protoreflect.FieldDescriptor) protoreflect.Value {
+func (x *fastReflection_QueryRequestsByAddressResponse) Get(descriptor protoreflect.FieldDescriptor) protoreflect.Value {
 	switch descriptor.FullName() {
+	case "testchain.faucet.QueryRequestsByAddressResponse.state":
+		value := x.State
+		return protoreflect.ValueOfMessage(value.ProtoReflect())
 	default:
 		if descriptor.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressResponse"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressResponse"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressResponse does not contain field %s", descriptor.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressResponse does not contain field %s", descriptor.FullName()))
 	}
 }
 
@@ -1367,13 +1383,15 @@ func (x *fastReflection_QueryByAddressResponse) Get(descriptor protoreflect.Fiel
 // empty, read-only value, then it panics.
 //
 // Set is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressResponse) Set(fd protoreflect.FieldDescriptor, value protoreflect.Value) {
+func (x *fastReflection_QueryRequestsByAddressResponse) Set(fd protoreflect.FieldDescriptor, value protoreflect.Value) {
 	switch fd.FullName() {
+	case "testchain.faucet.QueryRequestsByAddressResponse.state":
+		x.State = value.Message().Interface().(*AddressState)
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressResponse"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressResponse"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressResponse does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressResponse does not contain field %s", fd.FullName()))
 	}
 }
 
@@ -1387,36 +1405,44 @@ func (x *fastReflection_QueryByAddressResponse) Set(fd protoreflect.FieldDescrip
 // It panics if the field does not contain a composite type.
 //
 // Mutable is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressResponse) Mutable(fd protoreflect.FieldDescriptor) protoreflect.Value {
+func (x *fastReflection_QueryRequestsByAddressResponse) Mutable(fd protoreflect.FieldDescriptor) protoreflect.Value {
 	switch fd.FullName() {
+	case "testchain.faucet.QueryRequestsByAddressResponse.state":
+		if x.State == nil {
+			x.State = new(AddressState)
+		}
+		return protoreflect.ValueOfMessage(x.State.ProtoReflect())
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressResponse"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressResponse"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressResponse does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressResponse does not contain field %s", fd.FullName()))
 	}
 }
 
 // NewField returns a new value that is assignable to the field
 // for the given descriptor. For scalars, this returns the default value.
 // For lists, maps, and messages, this returns a new, empty, mutable value.
-func (x *fastReflection_QueryByAddressResponse) NewField(fd protoreflect.FieldDescriptor) protoreflect.Value {
+func (x *fastReflection_QueryRequestsByAddressResponse) NewField(fd protoreflect.FieldDescriptor) protoreflect.Value {
 	switch fd.FullName() {
+	case "testchain.faucet.QueryRequestsByAddressResponse.state":
+		m := new(AddressState)
+		return protoreflect.ValueOfMessage(m.ProtoReflect())
 	default:
 		if fd.IsExtension() {
-			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryByAddressResponse"))
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryRequestsByAddressResponse"))
 		}
-		panic(fmt.Errorf("message testchain.faucet.QueryByAddressResponse does not contain field %s", fd.FullName()))
+		panic(fmt.Errorf("message testchain.faucet.QueryRequestsByAddressResponse does not contain field %s", fd.FullName()))
 	}
 }
 
 // WhichOneof reports which field within the oneof is populated,
 // returning nil if none are populated.
 // It panics if the oneof descriptor does not belong to this message.
-func (x *fastReflection_QueryByAddressResponse) WhichOneof(d protoreflect.OneofDescriptor) protoreflect.FieldDescriptor {
+func (x *fastReflection_QueryRequestsByAddressResponse) WhichOneof(d protoreflect.OneofDescriptor) protoreflect.FieldDescriptor {
 	switch d.FullName() {
 	default:
-		panic(fmt.Errorf("%s is not a oneof field in testchain.faucet.QueryByAddressResponse", d.FullName()))
+		panic(fmt.Errorf("%s is not a oneof field in testchain.faucet.QueryRequestsByAddressResponse", d.FullName()))
 	}
 	panic("unreachable")
 }
@@ -1424,7 +1450,7 @@ func (x *fastReflection_QueryByAddressResponse) WhichOneof(d protoreflect.OneofD
 // GetUnknown retrieves the entire list of unknown fields.
 // The caller may only mutate the contents of the RawFields
 // if the mutated bytes are stored back into the message with SetUnknown.
-func (x *fastReflection_QueryByAddressResponse) GetUnknown() protoreflect.RawFields {
+func (x *fastReflection_QueryRequestsByAddressResponse) GetUnknown() protoreflect.RawFields {
 	return x.unknownFields
 }
 
@@ -1435,7 +1461,7 @@ func (x *fastReflection_QueryByAddressResponse) GetUnknown() protoreflect.RawFie
 // An empty RawFields may be passed to clear the fields.
 //
 // SetUnknown is a mutating operation and unsafe for concurrent use.
-func (x *fastReflection_QueryByAddressResponse) SetUnknown(fields protoreflect.RawFields) {
+func (x *fastReflection_QueryRequestsByAddressResponse) SetUnknown(fields protoreflect.RawFields) {
 	x.unknownFields = fields
 }
 
@@ -1447,7 +1473,7 @@ func (x *fastReflection_QueryByAddressResponse) SetUnknown(fields protoreflect.R
 // message type, but the details are implementation dependent.
 // Validity is not part of the protobuf data model, and may not
 // be preserved in marshaling or other operations.
-func (x *fastReflection_QueryByAddressResponse) IsValid() bool {
+func (x *fastReflection_QueryRequestsByAddressResponse) IsValid() bool {
 	return x != nil
 }
 
@@ -1457,9 +1483,9 @@ func (x *fastReflection_QueryByAddressResponse) IsValid() bool {
 // The returned methods type is identical to
 // "google.golang.org/protobuf/runtime/protoiface".Methods.
 // Consult the protoiface package documentation for details.
-func (x *fastReflection_QueryByAddressResponse) ProtoMethods() *protoiface.Methods {
+func (x *fastReflection_QueryRequestsByAddressResponse) ProtoMethods() *protoiface.Methods {
 	size := func(input protoiface.SizeInput) protoiface.SizeOutput {
-		x := input.Message.Interface().(*QueryByAddressResponse)
+		x := input.Message.Interface().(*QueryRequestsByAddressResponse)
 		if x == nil {
 			return protoiface.SizeOutput{
 				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
@@ -1471,6 +1497,10 @@ func (x *fastReflection_QueryByAddressResponse) ProtoMethods() *protoiface.Metho
 		var n int
 		var l int
 		_ = l
+		if x.State != nil {
+			l = options.Size(x.State)
+			n += 1 + l + runtime.Sov(uint64(l))
+		}
 		if x.unknownFields != nil {
 			n += len(x.unknownFields)
 		}
@@ -1481,7 +1511,7 @@ func (x *fastReflection_QueryByAddressResponse) ProtoMethods() *protoiface.Metho
 	}
 
 	marshal := func(input protoiface.MarshalInput) (protoiface.MarshalOutput, error) {
-		x := input.Message.Interface().(*QueryByAddressResponse)
+		x := input.Message.Interface().(*QueryRequestsByAddressResponse)
 		if x == nil {
 			return protoiface.MarshalOutput{
 				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
@@ -1500,6 +1530,20 @@ func (x *fastReflection_QueryByAddressResponse) ProtoMethods() *protoiface.Metho
 			i -= len(x.unknownFields)
 			copy(dAtA[i:], x.unknownFields)
 		}
+		if x.State != nil {
+			encoded, err := options.Marshal(x.State)
+			if err != nil {
+				return protoiface.MarshalOutput{
+					NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+					Buf:               input.Buf,
+				}, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = runtime.EncodeVarint(dAtA, i, uint64(len(encoded)))
+			i--
+			dAtA[i] = 0xa
+		}
 		if input.Buf != nil {
 			input.Buf = append(input.Buf, dAtA...)
 		} else {
@@ -1511,7 +1555,7 @@ func (x *fastReflection_QueryByAddressResponse) ProtoMethods() *protoiface.Metho
 		}, nil
 	}
 	unmarshal := func(input protoiface.UnmarshalInput) (protoiface.UnmarshalOutput, error) {
-		x := input.Message.Interface().(*QueryByAddressResponse)
+		x := input.Message.Interface().(*QueryRequestsByAddressResponse)
 		if x == nil {
 			return protoiface.UnmarshalOutput{
 				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
@@ -1543,12 +1587,839 @@ func (x *fastReflection_QueryByAddressResponse) ProtoMethods() *protoiface.Metho
 			fieldNum := int32(wire >> 3)
 			wireType := int(wire & 0x7)
 			if wireType == 4 {
-				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryByAddressResponse: wiretype end group for non-group")
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryRequestsByAddressResponse: wiretype end group for non-group")
 			}
 			if fieldNum <= 0 {
-				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryByAddressResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryRequestsByAddressResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 			}
 			switch fieldNum {
+			case 1:
+				if wireType != 2 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: wrong wireType = %d for field State", wireType)
+				}
+				var msglen int
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					msglen |= int(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				if msglen < 0 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrInvalidLength
+				}
+				postIndex := iNdEx + msglen
+				if postIndex < 0 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrInvalidLength
+				}
+				if postIndex > l {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+				}
+				if x.State == nil {
+					x.State = &AddressState{}
+				}
+				if err := options.Unmarshal(dAtA[iNdEx:postIndex], x.State); err != nil {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, err
+				}
+				iNdEx = postIndex
+			default:
+				iNdEx = preIndex
+				skippy, err := runtime.Skip(dAtA[iNdEx:])
+				if err != nil {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, err
+				}
+				if (skippy < 0) || (iNdEx+skippy) < 0 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrInvalidLength
+				}
+				if (iNdEx + skippy) > l {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+				}
+				if !options.DiscardUnknown {
+					x.unknownFields = append(x.unknownFields, dAtA[iNdEx:iNdEx+skippy]...)
+				}
+				iNdEx += skippy
+			}
+		}
+
+		if iNdEx > l {
+			return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+		}
+		return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, nil
+	}
+	return &protoiface.Methods{
+		NoUnkeyedLiterals: struct{}{},
+		Flags:             protoiface.SupportMarshalDeterministic | protoiface.SupportUnmarshalDiscardUnknown,
+		Size:              size,
+		Marshal:           marshal,
+		Unmarshal:         unmarshal,
+		Merge:             nil,
+		CheckInitialized:  nil,
+	}
+}
+
+var (
+	md_QueryFaucetBalanceRequest protoreflect.MessageDescriptor
+)
+
+func init() {
+	file_testchain_faucet_query_proto_init()
+	md_QueryFaucetBalanceRequest = File_testchain_faucet_query_proto.Messages().ByName("QueryFaucetBalanceRequest")
+}
+
+var _ protoreflect.Message = (*fastReflection_QueryFaucetBalanceRequest)(nil)
+
+type fastReflection_QueryFaucetBalanceRequest QueryFaucetBalanceRequest
+
+func (x *QueryFaucetBalanceRequest) ProtoReflect() protoreflect.Message {
+	return (*fastReflection_QueryFaucetBalanceRequest)(x)
+}
+
+func (x *QueryFaucetBalanceRequest) slowProtoReflect() protoreflect.Message {
+	mi := &file_testchain_faucet_query_proto_msgTypes[4]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+var _fastReflection_QueryFaucetBalanceRequest_messageType fastReflection_QueryFaucetBalanceRequest_messageType
+var _ protoreflect.MessageType = fastReflection_QueryFaucetBalanceRequest_messageType{}
+
+type fastReflection_QueryFaucetBalanceRequest_messageType struct{}
+
+func (x fastReflection_QueryFaucetBalanceRequest_messageType) Zero() protoreflect.Message {
+	return (*fastReflection_QueryFaucetBalanceRequest)(nil)
+}
+func (x fastReflection_QueryFaucetBalanceRequest_messageType) New() protoreflect.Message {
+	return new(fastReflection_QueryFaucetBalanceRequest)
+}
+func (x fastReflection_QueryFaucetBalanceRequest_messageType) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryFaucetBalanceRequest
+}
+
+// Descriptor returns message descriptor, which contains only the protobuf
+// type information for the message.
+func (x *fastReflection_QueryFaucetBalanceRequest) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryFaucetBalanceRequest
+}
+
+// Type returns the message type, which encapsulates both Go and protobuf
+// type information. If the Go type information is not needed,
+// it is recommended that the message descriptor be used instead.
+func (x *fastReflection_QueryFaucetBalanceRequest) Type() protoreflect.MessageType {
+	return _fastReflection_QueryFaucetBalanceRequest_messageType
+}
+
+// New returns a newly allocated and mutable empty message.
+func (x *fastReflection_QueryFaucetBalanceRequest) New() protoreflect.Message {
+	return new(fastReflection_QueryFaucetBalanceRequest)
+}
+
+// Interface unwraps the message reflection interface and
+// returns the underlying ProtoMessage interface.
+func (x *fastReflection_QueryFaucetBalanceRequest) Interface() protoreflect.ProtoMessage {
+	return (*QueryFaucetBalanceRequest)(x)
+}
+
+// Range iterates over every populated field in an undefined order,
+// calling f for each field descriptor and value encountered.
+// Range returns immediately if f returns false.
+// While iterating, mutating operations may only be performed
+// on the current field descriptor.
+func (x *fastReflection_QueryFaucetBalanceRequest) Range(f func(protoreflect.FieldDescriptor, protoreflect.Value) bool) {
+}
+
+// Has reports whether a field is populated.
+//
+// Some fields have the property of nullability where it is possible to
+// distinguish between the default value of a field and whether the field
+// was explicitly populated with the default value. Singular message fields,
+// member fields of a oneof, and proto2 scalar fields are nullable. Such
+// fields are populated only if explicitly set.
+//
+// In other cases (aside from the nullable cases above),
+// a proto3 scalar field is populated if it contains a non-zero value, and
+// a repeated field is populated if it is non-empty.
+func (x *fastReflection_QueryFaucetBalanceRequest) Has(fd protoreflect.FieldDescriptor) bool {
+	switch fd.FullName() {
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceRequest"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceRequest does not contain field %s", fd.FullName()))
+	}
+}
+
+// Clear clears the field such that a subsequent Has call reports false.
+//
+// Clearing an extension field clears both the extension type and value
+// associated with the given field number.
+//
+// Clear is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceRequest) Clear(fd protoreflect.FieldDescriptor) {
+	switch fd.FullName() {
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceRequest"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceRequest does not contain field %s", fd.FullName()))
+	}
+}
+
+// Get retrieves the value for a field.
+//
+// For unpopulated scalars, it returns the default value, where
+// the default value of a bytes scalar is guaranteed to be a copy.
+// For unpopulated composite types, it returns an empty, read-only view
+// of the value; to obtain a mutable reference, use Mutable.
+func (x *fastReflection_QueryFaucetBalanceRequest) Get(descriptor protoreflect.FieldDescriptor) protoreflect.Value {
+	switch descriptor.FullName() {
+	default:
+		if descriptor.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceRequest"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceRequest does not contain field %s", descriptor.FullName()))
+	}
+}
+
+// Set stores the value for a field.
+//
+// For a field belonging to a oneof, it implicitly clears any other field
+// that may be currently set within the same oneof.
+// For extension fields, it implicitly stores the provided ExtensionType.
+// When setting a composite type, it is unspecified whether the stored value
+// aliases the source's memory in any way. If the composite value is an
+// empty, read-only value, then it panics.
+//
+// Set is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceRequest) Set(fd protoreflect.FieldDescriptor, value protoreflect.Value) {
+	switch fd.FullName() {
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceRequest"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceRequest does not contain field %s", fd.FullName()))
+	}
+}
+
+// Mutable returns a mutable reference to a composite type.
+//
+// If the field is unpopulated, it may allocate a composite value.
+// For a field belonging to a oneof, it implicitly clears any other field
+// that may be currently set within the same oneof.
+// For extension fields, it implicitly stores the provided ExtensionType
+// if not already stored.
+// It panics if the field does not contain a composite type.
+//
+// Mutable is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceRequest) Mutable(fd protoreflect.FieldDescriptor) protoreflect.Value {
+	switch fd.FullName() {
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceRequest"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceRequest does not contain field %s", fd.FullName()))
+	}
+}
+
+// NewField returns a new value that is assignable to the field
+// for the given descriptor. For scalars, this returns the default value.
+// For lists, maps, and messages, this returns a new, empty, mutable value.
+func (x *fastReflection_QueryFaucetBalanceRequest) NewField(fd protoreflect.FieldDescriptor) protoreflect.Value {
+	switch fd.FullName() {
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceRequest"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceRequest does not contain field %s", fd.FullName()))
+	}
+}
+
+// WhichOneof reports which field within the oneof is populated,
+// returning nil if none are populated.
+// It panics if the oneof descriptor does not belong to this message.
+func (x *fastReflection_QueryFaucetBalanceRequest) WhichOneof(d protoreflect.OneofDescriptor) protoreflect.FieldDescriptor {
+	switch d.FullName() {
+	default:
+		panic(fmt.Errorf("%s is not a oneof field in testchain.faucet.QueryFaucetBalanceRequest", d.FullName()))
+	}
+	panic("unreachable")
+}
+
+// GetUnknown retrieves the entire list of unknown fields.
+// The caller may only mutate the contents of the RawFields
+// if the mutated bytes are stored back into the message with SetUnknown.
+func (x *fastReflection_QueryFaucetBalanceRequest) GetUnknown() protoreflect.RawFields {
+	return x.unknownFields
+}
+
+// SetUnknown stores an entire list of unknown fields.
+// The raw fields must be syntactically valid according to the wire format.
+// An implementation may panic if this is not the case.
+// Once stored, the caller must not mutate the content of the RawFields.
+// An empty RawFields may be passed to clear the fields.
+//
+// SetUnknown is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceRequest) SetUnknown(fields protoreflect.RawFields) {
+	x.unknownFields = fields
+}
+
+// IsValid reports whether the message is valid.
+//
+// An invalid message is an empty, read-only value.
+//
+// An invalid message often corresponds to a nil pointer of the concrete
+// message type, but the details are implementation dependent.
+// Validity is not part of the protobuf data model, and may not
+// be preserved in marshaling or other operations.
+func (x *fastReflection_QueryFaucetBalanceRequest) IsValid() bool {
+	return x != nil
+}
+
+// ProtoMethods returns optional fastReflectionFeature-path implementations of various operations.
+// This method may return nil.
+//
+// The returned methods type is identical to
+// "google.golang.org/protobuf/runtime/protoiface".Methods.
+// Consult the protoiface package documentation for details.
+func (x *fastReflection_QueryFaucetBalanceRequest) ProtoMethods() *protoiface.Methods {
+	size := func(input protoiface.SizeInput) protoiface.SizeOutput {
+		x := input.Message.Interface().(*QueryFaucetBalanceRequest)
+		if x == nil {
+			return protoiface.SizeOutput{
+				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+				Size:              0,
+			}
+		}
+		options := runtime.SizeInputToOptions(input)
+		_ = options
+		var n int
+		var l int
+		_ = l
+		if x.unknownFields != nil {
+			n += len(x.unknownFields)
+		}
+		return protoiface.SizeOutput{
+			NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+			Size:              n,
+		}
+	}
+
+	marshal := func(input protoiface.MarshalInput) (protoiface.MarshalOutput, error) {
+		x := input.Message.Interface().(*QueryFaucetBalanceRequest)
+		if x == nil {
+			return protoiface.MarshalOutput{
+				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+				Buf:               input.Buf,
+			}, nil
+		}
+		options := runtime.MarshalInputToOptions(input)
+		_ = options
+		size := options.Size(x)
+		dAtA := make([]byte, size)
+		i := len(dAtA)
+		_ = i
+		var l int
+		_ = l
+		if x.unknownFields != nil {
+			i -= len(x.unknownFields)
+			copy(dAtA[i:], x.unknownFields)
+		}
+		if input.Buf != nil {
+			input.Buf = append(input.Buf, dAtA...)
+		} else {
+			input.Buf = dAtA
+		}
+		return protoiface.MarshalOutput{
+			NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+			Buf:               input.Buf,
+		}, nil
+	}
+	unmarshal := func(input protoiface.UnmarshalInput) (protoiface.UnmarshalOutput, error) {
+		x := input.Message.Interface().(*QueryFaucetBalanceRequest)
+		if x == nil {
+			return protoiface.UnmarshalOutput{
+				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+				Flags:             input.Flags,
+			}, nil
+		}
+		options := runtime.UnmarshalInputToOptions(input)
+		_ = options
+		dAtA := input.Buf
+		l := len(dAtA)
+		iNdEx := 0
+		for iNdEx < l {
+			preIndex := iNdEx
+			var wire uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				wire |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			fieldNum := int32(wire >> 3)
+			wireType := int(wire & 0x7)
+			if wireType == 4 {
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryFaucetBalanceRequest: wiretype end group for non-group")
+			}
+			if fieldNum <= 0 {
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryFaucetBalanceRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+			}
+			switch fieldNum {
+			default:
+				iNdEx = preIndex
+				skippy, err := runtime.Skip(dAtA[iNdEx:])
+				if err != nil {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, err
+				}
+				if (skippy < 0) || (iNdEx+skippy) < 0 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrInvalidLength
+				}
+				if (iNdEx + skippy) > l {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+				}
+				if !options.DiscardUnknown {
+					x.unknownFields = append(x.unknownFields, dAtA[iNdEx:iNdEx+skippy]...)
+				}
+				iNdEx += skippy
+			}
+		}
+
+		if iNdEx > l {
+			return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+		}
+		return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, nil
+	}
+	return &protoiface.Methods{
+		NoUnkeyedLiterals: struct{}{},
+		Flags:             protoiface.SupportMarshalDeterministic | protoiface.SupportUnmarshalDiscardUnknown,
+		Size:              size,
+		Marshal:           marshal,
+		Unmarshal:         unmarshal,
+		Merge:             nil,
+		CheckInitialized:  nil,
+	}
+}
+
+var (
+	md_QueryFaucetBalanceResponse         protoreflect.MessageDescriptor
+	fd_QueryFaucetBalanceResponse_balance protoreflect.FieldDescriptor
+)
+
+func init() {
+	file_testchain_faucet_query_proto_init()
+	md_QueryFaucetBalanceResponse = File_testchain_faucet_query_proto.Messages().ByName("QueryFaucetBalanceResponse")
+	fd_QueryFaucetBalanceResponse_balance = md_QueryFaucetBalanceResponse.Fields().ByName("balance")
+}
+
+var _ protoreflect.Message = (*fastReflection_QueryFaucetBalanceResponse)(nil)
+
+type fastReflection_QueryFaucetBalanceResponse QueryFaucetBalanceResponse
+
+func (x *QueryFaucetBalanceResponse) ProtoReflect() protoreflect.Message {
+	return (*fastReflection_QueryFaucetBalanceResponse)(x)
+}
+
+func (x *QueryFaucetBalanceResponse) slowProtoReflect() protoreflect.Message {
+	mi := &file_testchain_faucet_query_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+var _fastReflection_QueryFaucetBalanceResponse_messageType fastReflection_QueryFaucetBalanceResponse_messageType
+var _ protoreflect.MessageType = fastReflection_QueryFaucetBalanceResponse_messageType{}
+
+type fastReflection_QueryFaucetBalanceResponse_messageType struct{}
+
+func (x fastReflection_QueryFaucetBalanceResponse_messageType) Zero() protoreflect.Message {
+	return (*fastReflection_QueryFaucetBalanceResponse)(nil)
+}
+func (x fastReflection_QueryFaucetBalanceResponse_messageType) New() protoreflect.Message {
+	return new(fastReflection_QueryFaucetBalanceResponse)
+}
+func (x fastReflection_QueryFaucetBalanceResponse_messageType) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryFaucetBalanceResponse
+}
+
+// Descriptor returns message descriptor, which contains only the protobuf
+// type information for the message.
+func (x *fastReflection_QueryFaucetBalanceResponse) Descriptor() protoreflect.MessageDescriptor {
+	return md_QueryFaucetBalanceResponse
+}
+
+// Type returns the message type, which encapsulates both Go and protobuf
+// type information. If the Go type information is not needed,
+// it is recommended that the message descriptor be used instead.
+func (x *fastReflection_QueryFaucetBalanceResponse) Type() protoreflect.MessageType {
+	return _fastReflection_QueryFaucetBalanceResponse_messageType
+}
+
+// New returns a newly allocated and mutable empty message.
+func (x *fastReflection_QueryFaucetBalanceResponse) New() protoreflect.Message {
+	return new(fastReflection_QueryFaucetBalanceResponse)
+}
+
+// Interface unwraps the message reflection interface and
+// returns the underlying ProtoMessage interface.
+func (x *fastReflection_QueryFaucetBalanceResponse) Interface() protoreflect.ProtoMessage {
+	return (*QueryFaucetBalanceResponse)(x)
+}
+
+// Range iterates over every populated field in an undefined order,
+// calling f for each field descriptor and value encountered.
+// Range returns immediately if f returns false.
+// While iterating, mutating operations may only be performed
+// on the current field descriptor.
+func (x *fastReflection_QueryFaucetBalanceResponse) Range(f func(protoreflect.FieldDescriptor, protoreflect.Value) bool) {
+	if x.Balance != nil {
+		value := protoreflect.ValueOfMessage(x.Balance.ProtoReflect())
+		if !f(fd_QueryFaucetBalanceResponse_balance, value) {
+			return
+		}
+	}
+}
+
+// Has reports whether a field is populated.
+//
+// Some fields have the property of nullability where it is possible to
+// distinguish between the default value of a field and whether the field
+// was explicitly populated with the default value. Singular message fields,
+// member fields of a oneof, and proto2 scalar fields are nullable. Such
+// fields are populated only if explicitly set.
+//
+// In other cases (aside from the nullable cases above),
+// a proto3 scalar field is populated if it contains a non-zero value, and
+// a repeated field is populated if it is non-empty.
+func (x *fastReflection_QueryFaucetBalanceResponse) Has(fd protoreflect.FieldDescriptor) bool {
+	switch fd.FullName() {
+	case "testchain.faucet.QueryFaucetBalanceResponse.balance":
+		return x.Balance != nil
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceResponse"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceResponse does not contain field %s", fd.FullName()))
+	}
+}
+
+// Clear clears the field such that a subsequent Has call reports false.
+//
+// Clearing an extension field clears both the extension type and value
+// associated with the given field number.
+//
+// Clear is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceResponse) Clear(fd protoreflect.FieldDescriptor) {
+	switch fd.FullName() {
+	case "testchain.faucet.QueryFaucetBalanceResponse.balance":
+		x.Balance = nil
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceResponse"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceResponse does not contain field %s", fd.FullName()))
+	}
+}
+
+// Get retrieves the value for a field.
+//
+// For unpopulated scalars, it returns the default value, where
+// the default value of a bytes scalar is guaranteed to be a copy.
+// For unpopulated composite types, it returns an empty, read-only view
+// of the value; to obtain a mutable reference, use Mutable.
+func (x *fastReflection_QueryFaucetBalanceResponse) Get(descriptor protoreflect.FieldDescriptor) protoreflect.Value {
+	switch descriptor.FullName() {
+	case "testchain.faucet.QueryFaucetBalanceResponse.balance":
+		value := x.Balance
+		return protoreflect.ValueOfMessage(value.ProtoReflect())
+	default:
+		if descriptor.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceResponse"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceResponse does not contain field %s", descriptor.FullName()))
+	}
+}
+
+// Set stores the value for a field.
+//
+// For a field belonging to a oneof, it implicitly clears any other field
+// that may be currently set within the same oneof.
+// For extension fields, it implicitly stores the provided ExtensionType.
+// When setting a composite type, it is unspecified whether the stored value
+// aliases the source's memory in any way. If the composite value is an
+// empty, read-only value, then it panics.
+//
+// Set is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceResponse) Set(fd protoreflect.FieldDescriptor, value protoreflect.Value) {
+	switch fd.FullName() {
+	case "testchain.faucet.QueryFaucetBalanceResponse.balance":
+		x.Balance = value.Message().Interface().(*v1beta1.Coin)
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceResponse"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceResponse does not contain field %s", fd.FullName()))
+	}
+}
+
+// Mutable returns a mutable reference to a composite type.
+//
+// If the field is unpopulated, it may allocate a composite value.
+// For a field belonging to a oneof, it implicitly clears any other field
+// that may be currently set within the same oneof.
+// For extension fields, it implicitly stores the provided ExtensionType
+// if not already stored.
+// It panics if the field does not contain a composite type.
+//
+// Mutable is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceResponse) Mutable(fd protoreflect.FieldDescriptor) protoreflect.Value {
+	switch fd.FullName() {
+	case "testchain.faucet.QueryFaucetBalanceResponse.balance":
+		if x.Balance == nil {
+			x.Balance = new(v1beta1.Coin)
+		}
+		return protoreflect.ValueOfMessage(x.Balance.ProtoReflect())
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceResponse"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceResponse does not contain field %s", fd.FullName()))
+	}
+}
+
+// NewField returns a new value that is assignable to the field
+// for the given descriptor. For scalars, this returns the default value.
+// For lists, maps, and messages, this returns a new, empty, mutable value.
+func (x *fastReflection_QueryFaucetBalanceResponse) NewField(fd protoreflect.FieldDescriptor) protoreflect.Value {
+	switch fd.FullName() {
+	case "testchain.faucet.QueryFaucetBalanceResponse.balance":
+		m := new(v1beta1.Coin)
+		return protoreflect.ValueOfMessage(m.ProtoReflect())
+	default:
+		if fd.IsExtension() {
+			panic(fmt.Errorf("proto3 declared messages do not support extensions: testchain.faucet.QueryFaucetBalanceResponse"))
+		}
+		panic(fmt.Errorf("message testchain.faucet.QueryFaucetBalanceResponse does not contain field %s", fd.FullName()))
+	}
+}
+
+// WhichOneof reports which field within the oneof is populated,
+// returning nil if none are populated.
+// It panics if the oneof descriptor does not belong to this message.
+func (x *fastReflection_QueryFaucetBalanceResponse) WhichOneof(d protoreflect.OneofDescriptor) protoreflect.FieldDescriptor {
+	switch d.FullName() {
+	default:
+		panic(fmt.Errorf("%s is not a oneof field in testchain.faucet.QueryFaucetBalanceResponse", d.FullName()))
+	}
+	panic("unreachable")
+}
+
+// GetUnknown retrieves the entire list of unknown fields.
+// The caller may only mutate the contents of the RawFields
+// if the mutated bytes are stored back into the message with SetUnknown.
+func (x *fastReflection_QueryFaucetBalanceResponse) GetUnknown() protoreflect.RawFields {
+	return x.unknownFields
+}
+
+// SetUnknown stores an entire list of unknown fields.
+// The raw fields must be syntactically valid according to the wire format.
+// An implementation may panic if this is not the case.
+// Once stored, the caller must not mutate the content of the RawFields.
+// An empty RawFields may be passed to clear the fields.
+//
+// SetUnknown is a mutating operation and unsafe for concurrent use.
+func (x *fastReflection_QueryFaucetBalanceResponse) SetUnknown(fields protoreflect.RawFields) {
+	x.unknownFields = fields
+}
+
+// IsValid reports whether the message is valid.
+//
+// An invalid message is an empty, read-only value.
+//
+// An invalid message often corresponds to a nil pointer of the concrete
+// message type, but the details are implementation dependent.
+// Validity is not part of the protobuf data model, and may not
+// be preserved in marshaling or other operations.
+func (x *fastReflection_QueryFaucetBalanceResponse) IsValid() bool {
+	return x != nil
+}
+
+// ProtoMethods returns optional fastReflectionFeature-path implementations of various operations.
+// This method may return nil.
+//
+// The returned methods type is identical to
+// "google.golang.org/protobuf/runtime/protoiface".Methods.
+// Consult the protoiface package documentation for details.
+func (x *fastReflection_QueryFaucetBalanceResponse) ProtoMethods() *protoiface.Methods {
+	size := func(input protoiface.SizeInput) protoiface.SizeOutput {
+		x := input.Message.Interface().(*QueryFaucetBalanceResponse)
+		if x == nil {
+			return protoiface.SizeOutput{
+				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+				Size:              0,
+			}
+		}
+		options := runtime.SizeInputToOptions(input)
+		_ = options
+		var n int
+		var l int
+		_ = l
+		if x.Balance != nil {
+			l = options.Size(x.Balance)
+			n += 1 + l + runtime.Sov(uint64(l))
+		}
+		if x.unknownFields != nil {
+			n += len(x.unknownFields)
+		}
+		return protoiface.SizeOutput{
+			NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+			Size:              n,
+		}
+	}
+
+	marshal := func(input protoiface.MarshalInput) (protoiface.MarshalOutput, error) {
+		x := input.Message.Interface().(*QueryFaucetBalanceResponse)
+		if x == nil {
+			return protoiface.MarshalOutput{
+				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+				Buf:               input.Buf,
+			}, nil
+		}
+		options := runtime.MarshalInputToOptions(input)
+		_ = options
+		size := options.Size(x)
+		dAtA := make([]byte, size)
+		i := len(dAtA)
+		_ = i
+		var l int
+		_ = l
+		if x.unknownFields != nil {
+			i -= len(x.unknownFields)
+			copy(dAtA[i:], x.unknownFields)
+		}
+		if x.Balance != nil {
+			encoded, err := options.Marshal(x.Balance)
+			if err != nil {
+				return protoiface.MarshalOutput{
+					NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+					Buf:               input.Buf,
+				}, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = runtime.EncodeVarint(dAtA, i, uint64(len(encoded)))
+			i--
+			dAtA[i] = 0xa
+		}
+		if input.Buf != nil {
+			input.Buf = append(input.Buf, dAtA...)
+		} else {
+			input.Buf = dAtA
+		}
+		return protoiface.MarshalOutput{
+			NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+			Buf:               input.Buf,
+		}, nil
+	}
+	unmarshal := func(input protoiface.UnmarshalInput) (protoiface.UnmarshalOutput, error) {
+		x := input.Message.Interface().(*QueryFaucetBalanceResponse)
+		if x == nil {
+			return protoiface.UnmarshalOutput{
+				NoUnkeyedLiterals: input.NoUnkeyedLiterals,
+				Flags:             input.Flags,
+			}, nil
+		}
+		options := runtime.UnmarshalInputToOptions(input)
+		_ = options
+		dAtA := input.Buf
+		l := len(dAtA)
+		iNdEx := 0
+		for iNdEx < l {
+			preIndex := iNdEx
+			var wire uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				wire |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			fieldNum := int32(wire >> 3)
+			wireType := int(wire & 0x7)
+			if wireType == 4 {
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryFaucetBalanceResponse: wiretype end group for non-group")
+			}
+			if fieldNum <= 0 {
+				return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: QueryFaucetBalanceResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+			}
+			switch fieldNum {
+			case 1:
+				if wireType != 2 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, fmt.Errorf("proto: wrong wireType = %d for field Balance", wireType)
+				}
+				var msglen int
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrIntOverflow
+					}
+					if iNdEx >= l {
+						return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					msglen |= int(b&0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				if msglen < 0 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrInvalidLength
+				}
+				postIndex := iNdEx + msglen
+				if postIndex < 0 {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, runtime.ErrInvalidLength
+				}
+				if postIndex > l {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, io.ErrUnexpectedEOF
+				}
+				if x.Balance == nil {
+					x.Balance = &v1beta1.Coin{}
+				}
+				if err := options.Unmarshal(dAtA[iNdEx:postIndex], x.Balance); err != nil {
+					return protoiface.UnmarshalOutput{NoUnkeyedLiterals: input.NoUnkeyedLiterals, Flags: input.Flags}, err
+				}
+				iNdEx = postIndex
 			default:
 				iNdEx = preIndex
 				skippy, err := runtime.Skip(dAtA[iNdEx:])
@@ -1661,16 +2532,18 @@ func (x *QueryParamsResponse) GetParams() *Params {
 	return nil
 }
 
-type QueryByAddressRequest struct {
+// QueryRequestsByAddressRequest is request type for the Query/RequestsByAddress RPC method.
+type QueryRequestsByAddressRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
+	// address is the address to query requests for
 	Address string `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
 }
 
-func (x *QueryByAddressRequest) Reset() {
-	*x = QueryByAddressRequest{}
+func (x *QueryRequestsByAddressRequest) Reset() {
+	*x = QueryRequestsByAddressRequest{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_testchain_faucet_query_proto_msgTypes[2]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1678,32 +2551,36 @@ func (x *QueryByAddressRequest) Reset() {
 	}
 }
 
-func (x *QueryByAddressRequest) String() string {
+func (x *QueryRequestsByAddressRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QueryByAddressRequest) ProtoMessage() {}
+func (*QueryRequestsByAddressRequest) ProtoMessage() {}
 
-// Deprecated: Use QueryByAddressRequest.ProtoReflect.Descriptor instead.
-func (*QueryByAddressRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use QueryRequestsByAddressRequest.ProtoReflect.Descriptor instead.
+func (*QueryRequestsByAddressRequest) Descriptor() ([]byte, []int) {
 	return file_testchain_faucet_query_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *QueryByAddressRequest) GetAddress() string {
+func (x *QueryRequestsByAddressRequest) GetAddress() string {
 	if x != nil {
 		return x.Address
 	}
 	return ""
 }
 
-type QueryByAddressResponse struct {
+// QueryRequestsByAddressResponse is response type for the Query/RequestsByAddress RPC method.
+type QueryRequestsByAddressResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+
+	// state contains the address state including total received and all requests
+	State *AddressState `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
 }
 
-func (x *QueryByAddressResponse) Reset() {
-	*x = QueryByAddressResponse{}
+func (x *QueryRequestsByAddressResponse) Reset() {
+	*x = QueryRequestsByAddressResponse{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_testchain_faucet_query_proto_msgTypes[3]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1711,15 +2588,86 @@ func (x *QueryByAddressResponse) Reset() {
 	}
 }
 
-func (x *QueryByAddressResponse) String() string {
+func (x *QueryRequestsByAddressResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QueryByAddressResponse) ProtoMessage() {}
+func (*QueryRequestsByAddressResponse) ProtoMessage() {}
 
-// Deprecated: Use QueryByAddressResponse.ProtoReflect.Descriptor instead.
-func (*QueryByAddressResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use QueryRequestsByAddressResponse.ProtoReflect.Descriptor instead.
+func (*QueryRequestsByAddressResponse) Descriptor() ([]byte, []int) {
 	return file_testchain_faucet_query_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *QueryRequestsByAddressResponse) GetState() *AddressState {
+	if x != nil {
+		return x.State
+	}
+	return nil
+}
+
+// QueryFaucetBalanceRequest is request type for the Query/FaucetBalance RPC method.
+type QueryFaucetBalanceRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *QueryFaucetBalanceRequest) Reset() {
+	*x = QueryFaucetBalanceRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_testchain_faucet_query_proto_msgTypes[4]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *QueryFaucetBalanceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryFaucetBalanceRequest) ProtoMessage() {}
+
+// Deprecated: Use QueryFaucetBalanceRequest.ProtoReflect.Descriptor instead.
+func (*QueryFaucetBalanceRequest) Descriptor() ([]byte, []int) {
+	return file_testchain_faucet_query_proto_rawDescGZIP(), []int{4}
+}
+
+// QueryFaucetBalanceResponse is response type for the Query/FaucetBalance RPC method.
+type QueryFaucetBalanceResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// balance is the balance of the faucet module account
+	Balance *v1beta1.Coin `protobuf:"bytes,1,opt,name=balance,proto3" json:"balance,omitempty"`
+}
+
+func (x *QueryFaucetBalanceResponse) Reset() {
+	*x = QueryFaucetBalanceResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_testchain_faucet_query_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *QueryFaucetBalanceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryFaucetBalanceResponse) ProtoMessage() {}
+
+// Deprecated: Use QueryFaucetBalanceResponse.ProtoReflect.Descriptor instead.
+func (*QueryFaucetBalanceResponse) Descriptor() ([]byte, []int) {
+	return file_testchain_faucet_query_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *QueryFaucetBalanceResponse) GetBalance() *v1beta1.Coin {
+	if x != nil {
+		return x.Balance
+	}
+	return nil
 }
 
 var File_testchain_faucet_query_proto protoreflect.FileDescriptor
@@ -1729,54 +2677,85 @@ var file_testchain_faucet_query_proto_rawDesc = []byte{
 	0x65, 0x74, 0x2f, 0x71, 0x75, 0x65, 0x72, 0x79, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x12, 0x10,
 	0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74,
 	0x1a, 0x11, 0x61, 0x6d, 0x69, 0x6e, 0x6f, 0x2f, 0x61, 0x6d, 0x69, 0x6e, 0x6f, 0x2e, 0x70, 0x72,
-	0x6f, 0x74, 0x6f, 0x1a, 0x14, 0x67, 0x6f, 0x67, 0x6f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x67,
-	0x6f, 0x67, 0x6f, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x1c, 0x67, 0x6f, 0x6f, 0x67, 0x6c,
-	0x65, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x61, 0x6e, 0x6e, 0x6f, 0x74, 0x61, 0x74, 0x69, 0x6f, 0x6e,
-	0x73, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x2a, 0x63, 0x6f, 0x73, 0x6d, 0x6f, 0x73, 0x2f,
-	0x62, 0x61, 0x73, 0x65, 0x2f, 0x71, 0x75, 0x65, 0x72, 0x79, 0x2f, 0x76, 0x31, 0x62, 0x65, 0x74,
-	0x61, 0x31, 0x2f, 0x70, 0x61, 0x67, 0x69, 0x6e, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x70, 0x72,
-	0x6f, 0x74, 0x6f, 0x1a, 0x1d, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66,
-	0x61, 0x75, 0x63, 0x65, 0x74, 0x2f, 0x70, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x2e, 0x70, 0x72, 0x6f,
-	0x74, 0x6f, 0x22, 0x14, 0x0a, 0x12, 0x51, 0x75, 0x65, 0x72, 0x79, 0x50, 0x61, 0x72, 0x61, 0x6d,
-	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x22, 0x52, 0x0a, 0x13, 0x51, 0x75, 0x65, 0x72,
-	0x79, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x3b, 0x0a, 0x06, 0x70, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32,
-	0x18, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63,
-	0x65, 0x74, 0x2e, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x42, 0x09, 0xc8, 0xde, 0x1f, 0x00, 0xa8,
-	0xe7, 0xb0, 0x2a, 0x01, 0x52, 0x06, 0x70, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x22, 0x31, 0x0a, 0x15,
-	0x51, 0x75, 0x65, 0x72, 0x79, 0x42, 0x79, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x18, 0x0a, 0x07, 0x61, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73,
-	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x61, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x22,
-	0x18, 0x0a, 0x16, 0x51, 0x75, 0x65, 0x72, 0x79, 0x42, 0x79, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73,
-	0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x32, 0x91, 0x02, 0x0a, 0x05, 0x51, 0x75,
-	0x65, 0x72, 0x79, 0x12, 0x77, 0x0a, 0x06, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x12, 0x24, 0x2e,
-	0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74,
-	0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e,
+	0x6f, 0x74, 0x6f, 0x1a, 0x19, 0x63, 0x6f, 0x73, 0x6d, 0x6f, 0x73, 0x5f, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x2f, 0x63, 0x6f, 0x73, 0x6d, 0x6f, 0x73, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x14,
+	0x67, 0x6f, 0x67, 0x6f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x67, 0x6f, 0x67, 0x6f, 0x2e, 0x70,
+	0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x1c, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2f, 0x61, 0x70, 0x69,
+	0x2f, 0x61, 0x6e, 0x6e, 0x6f, 0x74, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x2e, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x1a, 0x2a, 0x63, 0x6f, 0x73, 0x6d, 0x6f, 0x73, 0x2f, 0x62, 0x61, 0x73, 0x65, 0x2f,
+	0x71, 0x75, 0x65, 0x72, 0x79, 0x2f, 0x76, 0x31, 0x62, 0x65, 0x74, 0x61, 0x31, 0x2f, 0x70, 0x61,
+	0x67, 0x69, 0x6e, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x1e,
+	0x63, 0x6f, 0x73, 0x6d, 0x6f, 0x73, 0x2f, 0x62, 0x61, 0x73, 0x65, 0x2f, 0x76, 0x31, 0x62, 0x65,
+	0x74, 0x61, 0x31, 0x2f, 0x63, 0x6f, 0x69, 0x6e, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x1d,
+	0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74,
+	0x2f, 0x70, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x1d, 0x74,
+	0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2f,
+	0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x22, 0x14, 0x0a, 0x12,
+	0x51, 0x75, 0x65, 0x72, 0x79, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x22, 0x52, 0x0a, 0x13, 0x51, 0x75, 0x65, 0x72, 0x79, 0x50, 0x61, 0x72, 0x61, 0x6d,
+	0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x3b, 0x0a, 0x06, 0x70, 0x61, 0x72,
+	0x61, 0x6d, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x18, 0x2e, 0x74, 0x65, 0x73, 0x74,
+	0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x50, 0x61, 0x72,
+	0x61, 0x6d, 0x73, 0x42, 0x09, 0xc8, 0xde, 0x1f, 0x00, 0xa8, 0xe7, 0xb0, 0x2a, 0x01, 0x52, 0x06,
+	0x70, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x22, 0x53, 0x0a, 0x1d, 0x51, 0x75, 0x65, 0x72, 0x79, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x42, 0x79, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x32, 0x0a, 0x07, 0x61, 0x64, 0x64, 0x72, 0x65,
+	0x73, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x18, 0xd2, 0xb4, 0x2d, 0x14, 0x63, 0x6f,
+	0x73, 0x6d, 0x6f, 0x73, 0x2e, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x53, 0x74, 0x72, 0x69,
+	0x6e, 0x67, 0x52, 0x07, 0x61, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x22, 0x5c, 0x0a, 0x1e, 0x51,
+	0x75, 0x65, 0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x42, 0x79, 0x41, 0x64,
+	0x64, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x3a, 0x0a,
+	0x05, 0x73, 0x74, 0x61, 0x74, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1e, 0x2e, 0x74,
+	0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e,
+	0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x53, 0x74, 0x61, 0x74, 0x65, 0x42, 0x04, 0xc8, 0xde,
+	0x1f, 0x00, 0x52, 0x05, 0x73, 0x74, 0x61, 0x74, 0x65, 0x22, 0x1b, 0x0a, 0x19, 0x51, 0x75, 0x65,
+	0x72, 0x79, 0x46, 0x61, 0x75, 0x63, 0x65, 0x74, 0x42, 0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x22, 0x57, 0x0a, 0x1a, 0x51, 0x75, 0x65, 0x72, 0x79, 0x46,
+	0x61, 0x75, 0x63, 0x65, 0x74, 0x42, 0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x39, 0x0a, 0x07, 0x62, 0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x63, 0x6f, 0x73, 0x6d, 0x6f, 0x73, 0x2e, 0x62,
+	0x61, 0x73, 0x65, 0x2e, 0x76, 0x31, 0x62, 0x65, 0x74, 0x61, 0x31, 0x2e, 0x43, 0x6f, 0x69, 0x6e,
+	0x42, 0x04, 0xc8, 0xde, 0x1f, 0x00, 0x52, 0x07, 0x62, 0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x32,
+	0xc9, 0x03, 0x0a, 0x05, 0x51, 0x75, 0x65, 0x72, 0x79, 0x12, 0x77, 0x0a, 0x06, 0x50, 0x61, 0x72,
+	0x61, 0x6d, 0x73, 0x12, 0x24, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e,
 	0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x50, 0x61, 0x72, 0x61,
-	0x6d, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x20, 0x82, 0xd3, 0xe4, 0x93,
-	0x02, 0x1a, 0x12, 0x18, 0x2f, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66,
-	0x61, 0x75, 0x63, 0x65, 0x74, 0x2f, 0x70, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x12, 0x8e, 0x01, 0x0a,
-	0x09, 0x42, 0x79, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x12, 0x27, 0x2e, 0x74, 0x65, 0x73,
-	0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75,
-	0x65, 0x72, 0x79, 0x42, 0x79, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e,
-	0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x42, 0x79, 0x41, 0x64,
-	0x64, 0x72, 0x65, 0x73, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x2e, 0x82,
-	0xd3, 0xe4, 0x93, 0x02, 0x28, 0x12, 0x26, 0x2f, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69,
-	0x6e, 0x2f, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2f, 0x62, 0x79, 0x5f, 0x61, 0x64, 0x64, 0x72,
-	0x65, 0x73, 0x73, 0x2f, 0x7b, 0x61, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x7d, 0x42, 0xa3, 0x01,
-	0x0a, 0x14, 0x63, 0x6f, 0x6d, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e,
-	0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x42, 0x0a, 0x51, 0x75, 0x65, 0x72, 0x79, 0x50, 0x72, 0x6f,
-	0x74, 0x6f, 0x50, 0x01, 0x5a, 0x1e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f,
-	0x61, 0x70, 0x69, 0x2f, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66, 0x61,
-	0x75, 0x63, 0x65, 0x74, 0xa2, 0x02, 0x03, 0x54, 0x46, 0x58, 0xaa, 0x02, 0x10, 0x54, 0x65, 0x73,
-	0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x46, 0x61, 0x75, 0x63, 0x65, 0x74, 0xca, 0x02, 0x10,
-	0x54, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x5c, 0x46, 0x61, 0x75, 0x63, 0x65, 0x74,
-	0xe2, 0x02, 0x1c, 0x54, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x5c, 0x46, 0x61, 0x75,
-	0x63, 0x65, 0x74, 0x5c, 0x47, 0x50, 0x42, 0x4d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74, 0x61, 0xea,
-	0x02, 0x11, 0x54, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x3a, 0x3a, 0x46, 0x61, 0x75,
-	0x63, 0x65, 0x74, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x6d, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x65, 0x73, 0x74,
+	0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75, 0x65,
+	0x72, 0x79, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x22, 0x20, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x1a, 0x12, 0x18, 0x2f, 0x74, 0x65, 0x73, 0x74, 0x63,
+	0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2f, 0x70, 0x61, 0x72, 0x61,
+	0x6d, 0x73, 0x12, 0xaf, 0x01, 0x0a, 0x11, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x42,
+	0x79, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x12, 0x2f, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63,
+	0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75, 0x65, 0x72,
+	0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x42, 0x79, 0x41, 0x64, 0x64, 0x72, 0x65,
+	0x73, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x30, 0x2e, 0x74, 0x65, 0x73, 0x74,
+	0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75, 0x65,
+	0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x42, 0x79, 0x41, 0x64, 0x64, 0x72,
+	0x65, 0x73, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x37, 0x82, 0xd3, 0xe4,
+	0x93, 0x02, 0x31, 0x12, 0x2f, 0x2f, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f,
+	0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2f, 0x72, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x73, 0x5f,
+	0x62, 0x79, 0x5f, 0x61, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x2f, 0x7b, 0x61, 0x64, 0x64, 0x72,
+	0x65, 0x73, 0x73, 0x7d, 0x12, 0x94, 0x01, 0x0a, 0x0d, 0x46, 0x61, 0x75, 0x63, 0x65, 0x74, 0x42,
+	0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x12, 0x2b, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61,
+	0x69, 0x6e, 0x2e, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x46,
+	0x61, 0x75, 0x63, 0x65, 0x74, 0x42, 0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e,
+	0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x46, 0x61, 0x75, 0x63,
+	0x65, 0x74, 0x42, 0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x22, 0x28, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x22, 0x12, 0x20, 0x2f, 0x74, 0x65, 0x73, 0x74,
+	0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66, 0x61, 0x75, 0x63, 0x65, 0x74, 0x2f, 0x66, 0x61, 0x75,
+	0x63, 0x65, 0x74, 0x5f, 0x62, 0x61, 0x6c, 0x61, 0x6e, 0x63, 0x65, 0x42, 0xa3, 0x01, 0x0a, 0x14,
+	0x63, 0x6f, 0x6d, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2e, 0x66, 0x61,
+	0x75, 0x63, 0x65, 0x74, 0x42, 0x0a, 0x51, 0x75, 0x65, 0x72, 0x79, 0x50, 0x72, 0x6f, 0x74, 0x6f,
+	0x50, 0x01, 0x5a, 0x1e, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x61, 0x70,
+	0x69, 0x2f, 0x74, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x2f, 0x66, 0x61, 0x75, 0x63,
+	0x65, 0x74, 0xa2, 0x02, 0x03, 0x54, 0x46, 0x58, 0xaa, 0x02, 0x10, 0x54, 0x65, 0x73, 0x74, 0x63,
+	0x68, 0x61, 0x69, 0x6e, 0x2e, 0x46, 0x61, 0x75, 0x63, 0x65, 0x74, 0xca, 0x02, 0x10, 0x54, 0x65,
+	0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x5c, 0x46, 0x61, 0x75, 0x63, 0x65, 0x74, 0xe2, 0x02,
+	0x1c, 0x54, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x5c, 0x46, 0x61, 0x75, 0x63, 0x65,
+	0x74, 0x5c, 0x47, 0x50, 0x42, 0x4d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74, 0x61, 0xea, 0x02, 0x11,
+	0x54, 0x65, 0x73, 0x74, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x3a, 0x3a, 0x46, 0x61, 0x75, 0x63, 0x65,
+	0x74, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -1791,25 +2770,33 @@ func file_testchain_faucet_query_proto_rawDescGZIP() []byte {
 	return file_testchain_faucet_query_proto_rawDescData
 }
 
-var file_testchain_faucet_query_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_testchain_faucet_query_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_testchain_faucet_query_proto_goTypes = []interface{}{
-	(*QueryParamsRequest)(nil),     // 0: testchain.faucet.QueryParamsRequest
-	(*QueryParamsResponse)(nil),    // 1: testchain.faucet.QueryParamsResponse
-	(*QueryByAddressRequest)(nil),  // 2: testchain.faucet.QueryByAddressRequest
-	(*QueryByAddressResponse)(nil), // 3: testchain.faucet.QueryByAddressResponse
-	(*Params)(nil),                 // 4: testchain.faucet.Params
+	(*QueryParamsRequest)(nil),             // 0: testchain.faucet.QueryParamsRequest
+	(*QueryParamsResponse)(nil),            // 1: testchain.faucet.QueryParamsResponse
+	(*QueryRequestsByAddressRequest)(nil),  // 2: testchain.faucet.QueryRequestsByAddressRequest
+	(*QueryRequestsByAddressResponse)(nil), // 3: testchain.faucet.QueryRequestsByAddressResponse
+	(*QueryFaucetBalanceRequest)(nil),      // 4: testchain.faucet.QueryFaucetBalanceRequest
+	(*QueryFaucetBalanceResponse)(nil),     // 5: testchain.faucet.QueryFaucetBalanceResponse
+	(*Params)(nil),                         // 6: testchain.faucet.Params
+	(*AddressState)(nil),                   // 7: testchain.faucet.AddressState
+	(*v1beta1.Coin)(nil),                   // 8: cosmos.base.v1beta1.Coin
 }
 var file_testchain_faucet_query_proto_depIdxs = []int32{
-	4, // 0: testchain.faucet.QueryParamsResponse.params:type_name -> testchain.faucet.Params
-	0, // 1: testchain.faucet.Query.Params:input_type -> testchain.faucet.QueryParamsRequest
-	2, // 2: testchain.faucet.Query.ByAddress:input_type -> testchain.faucet.QueryByAddressRequest
-	1, // 3: testchain.faucet.Query.Params:output_type -> testchain.faucet.QueryParamsResponse
-	3, // 4: testchain.faucet.Query.ByAddress:output_type -> testchain.faucet.QueryByAddressResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	6, // 0: testchain.faucet.QueryParamsResponse.params:type_name -> testchain.faucet.Params
+	7, // 1: testchain.faucet.QueryRequestsByAddressResponse.state:type_name -> testchain.faucet.AddressState
+	8, // 2: testchain.faucet.QueryFaucetBalanceResponse.balance:type_name -> cosmos.base.v1beta1.Coin
+	0, // 3: testchain.faucet.Query.Params:input_type -> testchain.faucet.QueryParamsRequest
+	2, // 4: testchain.faucet.Query.RequestsByAddress:input_type -> testchain.faucet.QueryRequestsByAddressRequest
+	4, // 5: testchain.faucet.Query.FaucetBalance:input_type -> testchain.faucet.QueryFaucetBalanceRequest
+	1, // 6: testchain.faucet.Query.Params:output_type -> testchain.faucet.QueryParamsResponse
+	3, // 7: testchain.faucet.Query.RequestsByAddress:output_type -> testchain.faucet.QueryRequestsByAddressResponse
+	5, // 8: testchain.faucet.Query.FaucetBalance:output_type -> testchain.faucet.QueryFaucetBalanceResponse
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_testchain_faucet_query_proto_init() }
@@ -1818,6 +2805,7 @@ func file_testchain_faucet_query_proto_init() {
 		return
 	}
 	file_testchain_faucet_params_proto_init()
+	file_testchain_faucet_faucet_proto_init()
 	if !protoimpl.UnsafeEnabled {
 		file_testchain_faucet_query_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*QueryParamsRequest); i {
@@ -1844,7 +2832,7 @@ func file_testchain_faucet_query_proto_init() {
 			}
 		}
 		file_testchain_faucet_query_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*QueryByAddressRequest); i {
+			switch v := v.(*QueryRequestsByAddressRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1856,7 +2844,31 @@ func file_testchain_faucet_query_proto_init() {
 			}
 		}
 		file_testchain_faucet_query_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*QueryByAddressResponse); i {
+			switch v := v.(*QueryRequestsByAddressResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_testchain_faucet_query_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*QueryFaucetBalanceRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_testchain_faucet_query_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*QueryFaucetBalanceResponse); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1874,7 +2886,7 @@ func file_testchain_faucet_query_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_testchain_faucet_query_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

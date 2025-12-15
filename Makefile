@@ -1,6 +1,8 @@
 BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 COMMIT := $(shell git log -1 --format='%H')
 APPNAME := testchain
+COVER_FILE ?= coverage.out
+COVER_HTML_FILE ?= coverage.html
 
 # don't override user values
 ifeq (,$(VERSION))
@@ -99,7 +101,7 @@ lint-fix:
 
 govet:
 	@echo Running go vet...
-	@go vet ./...
+	@go vet $(shell go list ./... | grep -v '^testchain/api/')
 
 govulncheck:
 	@echo Running govulncheck...

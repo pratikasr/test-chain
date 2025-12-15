@@ -10,14 +10,14 @@ var _ paramtypes.ParamSet = (*Params)(nil)
 
 var (
 	KeyMaxPerAddress = []byte("MaxPerAddress")
-	// TODO: Determine the default value
-	DefaultMaxPerAddress uint64 = 0
+	// DefaultMaxPerAddress is the default maximum total amount an address can receive (10 stake = 10,000,000 u stake)
+	DefaultMaxPerAddress uint64 = 10_000_000
 )
 
 var (
 	KeyMaxPerRequest = []byte("MaxPerRequest")
-	// TODO: Determine the default value
-	DefaultMaxPerRequest uint64 = 0
+	// DefaultMaxPerRequest is the default maximum amount per request (1 stake = 1,000,000 u stake)
+	DefaultMaxPerRequest uint64 = 1_000_000
 )
 
 var (
@@ -86,8 +86,9 @@ func validateMaxPerAddress(v interface{}) error {
 		return fmt.Errorf("invalid parameter type: %T", v)
 	}
 
-	// TODO implement validation
-	_ = maxPerAddress
+	if maxPerAddress == 0 {
+		return fmt.Errorf("max per address must be greater than zero")
+	}
 
 	return nil
 }
@@ -99,21 +100,20 @@ func validateMaxPerRequest(v interface{}) error {
 		return fmt.Errorf("invalid parameter type: %T", v)
 	}
 
-	// TODO implement validation
-	_ = maxPerRequest
+	if maxPerRequest == 0 {
+		return fmt.Errorf("max per request must be greater than zero")
+	}
 
 	return nil
 }
 
 // validateRunning validates the Running param
 func validateRunning(v interface{}) error {
-	running, ok := v.(bool)
+	_, ok := v.(bool)
 	if !ok {
 		return fmt.Errorf("invalid parameter type: %T", v)
 	}
 
-	// TODO implement validation
-	_ = running
-
+	// Boolean values are always valid (true or false)
 	return nil
 }

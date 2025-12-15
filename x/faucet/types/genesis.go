@@ -1,5 +1,11 @@
 package types
 
+import (
+	"fmt"
+
+	sdk "github.com/cosmos/cosmos-sdk/types"
+)
+
 // this line is used by starport scaffolding # genesis/types/import
 
 // DefaultIndex is the default global index
@@ -9,7 +15,8 @@ const DefaultIndex uint64 = 1
 func DefaultGenesis() *GenesisState {
 	return &GenesisState{
 		// this line is used by starport scaffolding # genesis/types/default
-		Params: DefaultParams(),
+		Params:        DefaultParams(),
+		AddressStates: []GenesisAddressState{},
 	}
 }
 
@@ -18,5 +25,20 @@ func DefaultGenesis() *GenesisState {
 func (gs GenesisState) Validate() error {
 	// this line is used by starport scaffolding # genesis/types/validate
 
-	return gs.Params.Validate()
+	if err := gs.Params.Validate(); err != nil {
+		return err
+	}
+
+	// Validate address states
+	for _, addrState := range gs.AddressStates {
+		if addrState.Address == "" {
+			return fmt.Errorf("address cannot be empty in genesis address state")
+		}
+		// Validate address format
+		if _, err := sdk.AccAddressFromBech32(addrState.Address); err != nil {
+			return fmt.Errorf("invalid address %s in genesis: %w", addrState.Address, err)
+		}
+	}
+
+	return nil
 }
