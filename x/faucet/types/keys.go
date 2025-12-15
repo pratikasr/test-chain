@@ -13,6 +13,9 @@ const (
 
 	// MemStoreKey defines the in-memory store key
 	MemStoreKey = "mem_faucet"
+
+	// EventTypeRequest is the event type for faucet requests
+	EventTypeRequest = "faucet_request"
 )
 
 var (
@@ -20,6 +23,10 @@ var (
 
 	// AddressStateKeyPrefix is the prefix for storing address states
 	AddressStateKeyPrefix = []byte("address_state:")
+
+	// Event attribute keys
+	AttributeKeyRequester = "requester"
+	AttributeKeyAmount    = "amount"
 )
 
 func KeyPrefix(p string) []byte {
