@@ -4,8 +4,15 @@ package testchain.faucet;
 import "amino/amino.proto";
 import "gogoproto/gogo.proto";
 import "testchain/faucet/params.proto";
+import "testchain/faucet/faucet.proto";
 
 option go_package = "testchain/x/faucet/types";
+
+// GenesisAddressState wraps address with its state for genesis export/import
+message GenesisAddressState {
+  string address = 1;
+  AddressState state = 2 [(gogoproto.nullable) = false];
+}
 
 // GenesisState defines the faucet module's genesis state.
 message GenesisState {
@@ -14,4 +21,6 @@ message GenesisState {
     (gogoproto.nullable) = false,
     (amino.dont_omitempty) = true
   ];
+  // address_states defines the state for each address that has made requests.
+  repeated GenesisAddressState address_states = 2 [(gogoproto.nullable) = false];
 }
