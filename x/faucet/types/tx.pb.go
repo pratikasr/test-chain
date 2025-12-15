@@ -6,11 +6,8 @@ package types
 import (
 	context "context"
 	fmt "fmt"
-	io "io"
-	math "math"
-	math_bits "math/bits"
-
 	_ "github.com/cosmos/cosmos-proto"
+	types "github.com/cosmos/cosmos-sdk/types"
 	_ "github.com/cosmos/cosmos-sdk/types/msgservice"
 	_ "github.com/cosmos/cosmos-sdk/types/tx/amino"
 	_ "github.com/cosmos/gogoproto/gogoproto"
@@ -19,6 +16,9 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	io "io"
+	math "math"
+	math_bits "math/bits"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -125,9 +125,13 @@ func (m *MsgUpdateParamsResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgUpdateParamsResponse proto.InternalMessageInfo
 
+// MsgRequest requests tokens from the faucet.
+// The signer (creator) receives the requested amount of stake coins.
 type MsgRequest struct {
+	// creator is the address that requests tokens (signer)
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
-	Amount  uint64 `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	// amount is the amount of stake coins to request
+	Amount uint64 `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
 }
 
 func (m *MsgRequest) Reset()         { *m = MsgRequest{} }
@@ -177,6 +181,7 @@ func (m *MsgRequest) GetAmount() uint64 {
 	return 0
 }
 
+// MsgRequestResponse defines the response structure for executing a MsgRequest message.
 type MsgRequestResponse struct {
 }
 
@@ -213,43 +218,145 @@ func (m *MsgRequestResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgRequestResponse proto.InternalMessageInfo
 
+// MsgFundFaucet funds the faucet module account.
+// The signer sends tokens to the faucet module account.
+type MsgFundFaucet struct {
+	// funder is the address that funds the faucet (signer)
+	Funder string `protobuf:"bytes,1,opt,name=funder,proto3" json:"funder,omitempty"`
+	// amount is the amount of coins to send to the faucet
+	Amount types.Coin `protobuf:"bytes,2,opt,name=amount,proto3" json:"amount"`
+}
+
+func (m *MsgFundFaucet) Reset()         { *m = MsgFundFaucet{} }
+func (m *MsgFundFaucet) String() string { return proto.CompactTextString(m) }
+func (*MsgFundFaucet) ProtoMessage()    {}
+func (*MsgFundFaucet) Descriptor() ([]byte, []int) {
+	return fileDescriptor_8c4f1f5576ca2388, []int{4}
+}
+func (m *MsgFundFaucet) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *MsgFundFaucet) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_MsgFundFaucet.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *MsgFundFaucet) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_MsgFundFaucet.Merge(m, src)
+}
+func (m *MsgFundFaucet) XXX_Size() int {
+	return m.Size()
+}
+func (m *MsgFundFaucet) XXX_DiscardUnknown() {
+	xxx_messageInfo_MsgFundFaucet.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_MsgFundFaucet proto.InternalMessageInfo
+
+func (m *MsgFundFaucet) GetFunder() string {
+	if m != nil {
+		return m.Funder
+	}
+	return ""
+}
+
+func (m *MsgFundFaucet) GetAmount() types.Coin {
+	if m != nil {
+		return m.Amount
+	}
+	return types.Coin{}
+}
+
+// MsgFundFaucetResponse defines the response structure for executing a MsgFundFaucet message.
+type MsgFundFaucetResponse struct {
+}
+
+func (m *MsgFundFaucetResponse) Reset()         { *m = MsgFundFaucetResponse{} }
+func (m *MsgFundFaucetResponse) String() string { return proto.CompactTextString(m) }
+func (*MsgFundFaucetResponse) ProtoMessage()    {}
+func (*MsgFundFaucetResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_8c4f1f5576ca2388, []int{5}
+}
+func (m *MsgFundFaucetResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *MsgFundFaucetResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_MsgFundFaucetResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *MsgFundFaucetResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_MsgFundFaucetResponse.Merge(m, src)
+}
+func (m *MsgFundFaucetResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *MsgFundFaucetResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_MsgFundFaucetResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_MsgFundFaucetResponse proto.InternalMessageInfo
+
 func init() {
 	proto.RegisterType((*MsgUpdateParams)(nil), "testchain.faucet.MsgUpdateParams")
 	proto.RegisterType((*MsgUpdateParamsResponse)(nil), "testchain.faucet.MsgUpdateParamsResponse")
 	proto.RegisterType((*MsgRequest)(nil), "testchain.faucet.MsgRequest")
 	proto.RegisterType((*MsgRequestResponse)(nil), "testchain.faucet.MsgRequestResponse")
+	proto.RegisterType((*MsgFundFaucet)(nil), "testchain.faucet.MsgFundFaucet")
+	proto.RegisterType((*MsgFundFaucetResponse)(nil), "testchain.faucet.MsgFundFaucetResponse")
 }
 
 func init() { proto.RegisterFile("testchain/faucet/tx.proto", fileDescriptor_8c4f1f5576ca2388) }
 
 var fileDescriptor_8c4f1f5576ca2388 = []byte{
-	// 403 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe2, 0x92, 0x2c, 0x49, 0x2d, 0x2e,
-	0x49, 0xce, 0x48, 0xcc, 0xcc, 0xd3, 0x4f, 0x4b, 0x2c, 0x4d, 0x4e, 0x2d, 0xd1, 0x2f, 0xa9, 0xd0,
-	0x2b, 0x28, 0xca, 0x2f, 0xc9, 0x17, 0x12, 0x80, 0x4b, 0xe9, 0x41, 0xa4, 0xa4, 0x04, 0x13, 0x73,
-	0x33, 0xf3, 0xf2, 0xf5, 0xc1, 0x24, 0x44, 0x91, 0x94, 0x78, 0x72, 0x7e, 0x71, 0x6e, 0x7e, 0xb1,
-	0x7e, 0x6e, 0x71, 0xba, 0x7e, 0x99, 0x21, 0x88, 0x82, 0x4a, 0x48, 0x42, 0x24, 0xe2, 0xc1, 0x3c,
-	0x7d, 0x08, 0x07, 0x2a, 0x25, 0x92, 0x9e, 0x9f, 0x9e, 0x0f, 0x11, 0x07, 0xb1, 0xa0, 0xa2, 0xb2,
-	0x18, 0x2e, 0x29, 0x48, 0x2c, 0x4a, 0xcc, 0x85, 0x6a, 0x52, 0xda, 0xcb, 0xc8, 0xc5, 0xef, 0x5b,
-	0x9c, 0x1e, 0x5a, 0x90, 0x92, 0x58, 0x92, 0x1a, 0x00, 0x96, 0x11, 0x32, 0xe3, 0xe2, 0x4c, 0x2c,
-	0x2d, 0xc9, 0xc8, 0x2f, 0xca, 0x2c, 0xa9, 0x94, 0x60, 0x54, 0x60, 0xd4, 0xe0, 0x74, 0x92, 0xb8,
-	0xb4, 0x45, 0x57, 0x04, 0x6a, 0x9b, 0x63, 0x4a, 0x4a, 0x51, 0x6a, 0x71, 0x71, 0x70, 0x49, 0x51,
-	0x66, 0x5e, 0x7a, 0x10, 0x42, 0xa9, 0x90, 0x35, 0x17, 0x1b, 0xc4, 0x6c, 0x09, 0x26, 0x05, 0x46,
-	0x0d, 0x6e, 0x23, 0x09, 0x3d, 0x74, 0xaf, 0xea, 0x41, 0x6c, 0x70, 0xe2, 0x3c, 0x71, 0x4f, 0x9e,
-	0x61, 0xc5, 0xf3, 0x0d, 0x5a, 0x8c, 0x41, 0x50, 0x2d, 0x56, 0xa6, 0x4d, 0xcf, 0x37, 0x68, 0x21,
-	0x0c, 0xeb, 0x7a, 0xbe, 0x41, 0x4b, 0x09, 0xe1, 0xf4, 0x0a, 0x98, 0xe3, 0xd1, 0xdc, 0xaa, 0x24,
-	0xc9, 0x25, 0x8e, 0x26, 0x14, 0x94, 0x5a, 0x5c, 0x90, 0x9f, 0x57, 0x9c, 0xaa, 0xe4, 0xc3, 0xc5,
-	0xe5, 0x5b, 0x9c, 0x1e, 0x94, 0x5a, 0x58, 0x9a, 0x5a, 0x5c, 0x22, 0x24, 0xc1, 0xc5, 0x9e, 0x5c,
-	0x94, 0x9a, 0x58, 0x92, 0x5f, 0x04, 0xf1, 0x52, 0x10, 0x8c, 0x2b, 0x24, 0xc6, 0xc5, 0x96, 0x98,
-	0x9b, 0x5f, 0x9a, 0x57, 0x02, 0x76, 0x36, 0x4b, 0x10, 0x94, 0x67, 0xc5, 0x03, 0x72, 0x11, 0x4c,
-	0x95, 0x92, 0x08, 0x97, 0x10, 0xc2, 0x34, 0x98, 0x1d, 0x46, 0x3b, 0x19, 0xb9, 0x98, 0x7d, 0x8b,
-	0xd3, 0x85, 0x62, 0xb8, 0x78, 0x50, 0x82, 0x50, 0x11, 0xd3, 0xeb, 0x68, 0xce, 0x94, 0xd2, 0x24,
-	0xa8, 0x04, 0x66, 0x8b, 0x90, 0x2f, 0x17, 0x3b, 0xcc, 0x1b, 0x32, 0x58, 0x75, 0x41, 0x65, 0xa5,
-	0x54, 0xf0, 0xc9, 0xc2, 0x8c, 0x93, 0x62, 0x6d, 0x00, 0x85, 0xbc, 0x93, 0xd1, 0x89, 0x47, 0x72,
-	0x8c, 0x17, 0x1e, 0xc9, 0x31, 0x3e, 0x78, 0x24, 0xc7, 0x38, 0xe1, 0xb1, 0x1c, 0xc3, 0x85, 0xc7,
-	0x72, 0x0c, 0x37, 0x1e, 0xcb, 0x31, 0x44, 0x49, 0x60, 0x09, 0xf8, 0x92, 0xca, 0x82, 0xd4, 0xe2,
-	0x24, 0x36, 0x70, 0xaa, 0x31, 0x06, 0x04, 0x00, 0x00, 0xff, 0xff, 0xb1, 0x66, 0x8b, 0x92, 0xe0,
-	0x02, 0x00, 0x00,
+	// 519 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x84, 0x53, 0x31, 0x6f, 0xd3, 0x40,
+	0x14, 0xce, 0x95, 0x92, 0x2a, 0xaf, 0x20, 0xe0, 0x14, 0x88, 0x63, 0x51, 0x37, 0x58, 0x48, 0x94,
+	0x48, 0xd8, 0x8d, 0x11, 0x20, 0x95, 0x89, 0x20, 0x75, 0xb3, 0x84, 0x8c, 0x60, 0x40, 0x48, 0xe8,
+	0x62, 0x5f, 0x5d, 0x0f, 0xf6, 0x19, 0xdf, 0xb9, 0x6a, 0x37, 0xc4, 0x84, 0x98, 0xe0, 0x5f, 0x30,
+	0x30, 0x64, 0x60, 0x65, 0xef, 0x58, 0x31, 0x31, 0x21, 0x94, 0x0c, 0xf9, 0x1b, 0xc8, 0xf6, 0x39,
+	0x26, 0xa9, 0xd5, 0x2c, 0xb6, 0xdf, 0xfb, 0xbe, 0xf7, 0xee, 0xfb, 0xde, 0x3d, 0x43, 0x57, 0x50,
+	0x2e, 0xdc, 0x43, 0x12, 0x44, 0xe6, 0x01, 0x49, 0x5d, 0x2a, 0x4c, 0x71, 0x6c, 0xc4, 0x09, 0x13,
+	0x0c, 0x5f, 0x9f, 0x43, 0x46, 0x01, 0xa9, 0x37, 0x48, 0x18, 0x44, 0xcc, 0xcc, 0x9f, 0x05, 0x49,
+	0xed, 0xb8, 0x8c, 0x87, 0x8c, 0x9b, 0x21, 0xf7, 0xcd, 0xa3, 0x41, 0xf6, 0x92, 0x40, 0xb7, 0x00,
+	0xde, 0xe5, 0x91, 0x59, 0x04, 0x12, 0x6a, 0xfb, 0xcc, 0x67, 0x45, 0x3e, 0xfb, 0x92, 0x59, 0x4d,
+	0x76, 0x1a, 0x11, 0x4e, 0xcd, 0xa3, 0xc1, 0x88, 0x0a, 0x32, 0x30, 0x5d, 0x16, 0x44, 0x12, 0xdf,
+	0x3a, 0xa7, 0x34, 0x26, 0x09, 0x09, 0x65, 0x53, 0xfd, 0x27, 0x82, 0x6b, 0x36, 0xf7, 0x5f, 0xc5,
+	0x1e, 0x11, 0xf4, 0x45, 0x8e, 0xe0, 0xc7, 0xd0, 0x22, 0xa9, 0x38, 0x64, 0x49, 0x20, 0x4e, 0x14,
+	0xd4, 0x43, 0x3b, 0xad, 0xa1, 0xf2, 0xeb, 0xc7, 0x83, 0xb6, 0x54, 0xf3, 0xcc, 0xf3, 0x12, 0xca,
+	0xf9, 0x4b, 0x91, 0x04, 0x91, 0xef, 0x54, 0x54, 0xfc, 0x14, 0x9a, 0x45, 0x6f, 0x65, 0xad, 0x87,
+	0x76, 0x36, 0x2d, 0xc5, 0x58, 0x1e, 0x85, 0x51, 0x9c, 0x30, 0x6c, 0x9d, 0xfe, 0xd9, 0x6e, 0x7c,
+	0x9b, 0x8d, 0xfb, 0xc8, 0x91, 0x25, 0x7b, 0x8f, 0x3e, 0xce, 0xc6, 0xfd, 0xaa, 0xd9, 0xe7, 0xd9,
+	0xb8, 0xaf, 0x57, 0xd2, 0x8f, 0x4b, 0xf1, 0x4b, 0x5a, 0xf5, 0x2e, 0x74, 0x96, 0x52, 0x0e, 0xe5,
+	0x31, 0x8b, 0x38, 0xd5, 0x3f, 0x21, 0x00, 0x9b, 0xfb, 0x0e, 0x7d, 0x9f, 0x52, 0x2e, 0xb0, 0x05,
+	0x1b, 0x6e, 0x42, 0x89, 0x60, 0xc9, 0x4a, 0x4f, 0x25, 0x11, 0xdf, 0x82, 0x26, 0x09, 0x59, 0x1a,
+	0x89, 0xdc, 0xd1, 0xba, 0x23, 0xa3, 0x3d, 0x23, 0x13, 0x5b, 0xb2, 0x32, 0xa9, 0x5b, 0xf5, 0x52,
+	0xe5, 0xd9, 0x7a, 0x1b, 0x70, 0x15, 0xcd, 0x05, 0x7e, 0x47, 0x70, 0xd5, 0xe6, 0xfe, 0x7e, 0x1a,
+	0x79, 0xfb, 0x79, 0x09, 0xde, 0x85, 0xe6, 0x41, 0x1a, 0x79, 0x74, 0xb5, 0x44, 0xc9, 0xc3, 0x4f,
+	0x16, 0x14, 0x6e, 0x5a, 0x5d, 0x43, 0xd2, 0xb3, 0x7d, 0x30, 0xe4, 0x3e, 0x18, 0xcf, 0x59, 0x10,
+	0x0d, 0xd7, 0xb3, 0xa1, 0xcf, 0x2d, 0xec, 0x66, 0x16, 0x64, 0x97, 0xcc, 0x41, 0xaf, 0xde, 0x41,
+	0x25, 0x4e, 0xef, 0xc0, 0xcd, 0x85, 0x44, 0xe9, 0xc3, 0xfa, 0xba, 0x06, 0x97, 0x6c, 0xee, 0xe3,
+	0xb7, 0x70, 0x65, 0x61, 0x8f, 0xee, 0x9c, 0xbf, 0xff, 0xa5, 0xbb, 0x52, 0xef, 0xaf, 0xa4, 0x94,
+	0xa7, 0x60, 0x1b, 0x36, 0xca, 0xab, 0xbc, 0x5d, 0x5b, 0x25, 0x51, 0xf5, 0xee, 0x45, 0xe8, 0xbc,
+	0xdd, 0x6b, 0x80, 0xff, 0x06, 0xbf, 0x5d, 0x5b, 0x53, 0x11, 0xd4, 0x7b, 0x2b, 0x08, 0x65, 0x5f,
+	0xf5, 0xf2, 0x87, 0x6c, 0xad, 0x87, 0xd6, 0xe9, 0x44, 0x43, 0x67, 0x13, 0x0d, 0xfd, 0x9d, 0x68,
+	0xe8, 0xcb, 0x54, 0x6b, 0x9c, 0x4d, 0xb5, 0xc6, 0xef, 0xa9, 0xd6, 0x78, 0xa3, 0xd4, 0x0c, 0x5a,
+	0x9c, 0xc4, 0x94, 0x8f, 0x9a, 0xf9, 0x2f, 0xf9, 0xf0, 0x5f, 0x00, 0x00, 0x00, 0xff, 0xff, 0xf7,
+	0xef, 0x07, 0x2d, 0x5d, 0x04, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -267,7 +374,10 @@ type MsgClient interface {
 	// UpdateParams defines a (governance) operation for updating the module
 	// parameters. The authority defaults to the x/gov module account.
 	UpdateParams(ctx context.Context, in *MsgUpdateParams, opts ...grpc.CallOption) (*MsgUpdateParamsResponse, error)
+	// Request requests tokens from the faucet. The signer receives the tokens.
 	Request(ctx context.Context, in *MsgRequest, opts ...grpc.CallOption) (*MsgRequestResponse, error)
+	// FundFaucet funds the faucet module account. The signer sends tokens to the faucet.
+	FundFaucet(ctx context.Context, in *MsgFundFaucet, opts ...grpc.CallOption) (*MsgFundFaucetResponse, error)
 }
 
 type msgClient struct {
@@ -296,12 +406,24 @@ func (c *msgClient) Request(ctx context.Context, in *MsgRequest, opts ...grpc.Ca
 	return out, nil
 }
 
+func (c *msgClient) FundFaucet(ctx context.Context, in *MsgFundFaucet, opts ...grpc.CallOption) (*MsgFundFaucetResponse, error) {
+	out := new(MsgFundFaucetResponse)
+	err := c.cc.Invoke(ctx, "/testchain.faucet.Msg/FundFaucet", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MsgServer is the server API for Msg service.
 type MsgServer interface {
 	// UpdateParams defines a (governance) operation for updating the module
 	// parameters. The authority defaults to the x/gov module account.
 	UpdateParams(context.Context, *MsgUpdateParams) (*MsgUpdateParamsResponse, error)
+	// Request requests tokens from the faucet. The signer receives the tokens.
 	Request(context.Context, *MsgRequest) (*MsgRequestResponse, error)
+	// FundFaucet funds the faucet module account. The signer sends tokens to the faucet.
+	FundFaucet(context.Context, *MsgFundFaucet) (*MsgFundFaucetResponse, error)
 }
 
 // UnimplementedMsgServer can be embedded to have forward compatible implementations.
@@ -313,6 +435,9 @@ func (*UnimplementedMsgServer) UpdateParams(ctx context.Context, req *MsgUpdateP
 }
 func (*UnimplementedMsgServer) Request(ctx context.Context, req *MsgRequest) (*MsgRequestResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Request not implemented")
+}
+func (*UnimplementedMsgServer) FundFaucet(ctx context.Context, req *MsgFundFaucet) (*MsgFundFaucetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FundFaucet not implemented")
 }
 
 func RegisterMsgServer(s grpc1.Server, srv MsgServer) {
@@ -355,6 +480,24 @@ func _Msg_Request_Handler(srv interface{}, ctx context.Context, dec func(interfa
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Msg_FundFaucet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MsgFundFaucet)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MsgServer).FundFaucet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/testchain.faucet.Msg/FundFaucet",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MsgServer).FundFaucet(ctx, req.(*MsgFundFaucet))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var Msg_serviceDesc = _Msg_serviceDesc
 var _Msg_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "testchain.faucet.Msg",
@@ -367,6 +510,10 @@ var _Msg_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Request",
 			Handler:    _Msg_Request_Handler,
+		},
+		{
+			MethodName: "FundFaucet",
+			Handler:    _Msg_FundFaucet_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -494,6 +641,69 @@ func (m *MsgRequestResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
 	return len(dAtA) - i, nil
 }
 
+func (m *MsgFundFaucet) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *MsgFundFaucet) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *MsgFundFaucet) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	{
+		size, err := m.Amount.MarshalToSizedBuffer(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarintTx(dAtA, i, uint64(size))
+	}
+	i--
+	dAtA[i] = 0x12
+	if len(m.Funder) > 0 {
+		i -= len(m.Funder)
+		copy(dAtA[i:], m.Funder)
+		i = encodeVarintTx(dAtA, i, uint64(len(m.Funder)))
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *MsgFundFaucetResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *MsgFundFaucetResponse) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *MsgFundFaucetResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	return len(dAtA) - i, nil
+}
+
 func encodeVarintTx(dAtA []byte, offset int, v uint64) int {
 	offset -= sovTx(v)
 	base := offset
@@ -546,6 +756,30 @@ func (m *MsgRequest) Size() (n int) {
 }
 
 func (m *MsgRequestResponse) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	return n
+}
+
+func (m *MsgFundFaucet) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = len(m.Funder)
+	if l > 0 {
+		n += 1 + l + sovTx(uint64(l))
+	}
+	l = m.Amount.Size()
+	n += 1 + l + sovTx(uint64(l))
+	return n
+}
+
+func (m *MsgFundFaucetResponse) Size() (n int) {
 	if m == nil {
 		return 0
 	}
@@ -853,6 +1087,171 @@ func (m *MsgRequestResponse) Unmarshal(dAtA []byte) error {
 		}
 		if fieldNum <= 0 {
 			return fmt.Errorf("proto: MsgRequestResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		default:
+			iNdEx = preIndex
+			skippy, err := skipTx(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthTx
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *MsgFundFaucet) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowTx
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: MsgFundFaucet: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: MsgFundFaucet: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Funder", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowTx
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthTx
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthTx
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Funder = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Amount", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowTx
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthTx
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthTx
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if err := m.Amount.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipTx(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthTx
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *MsgFundFaucetResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowTx
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: MsgFundFaucetResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: MsgFundFaucetResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
 		default:
