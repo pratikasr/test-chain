@@ -20,12 +20,22 @@ func TestGenesisState_Validate(t *testing.T) {
 			valid:    true,
 		},
 		{
-			desc:     "valid genesis state",
+			desc: "valid genesis state",
 			genState: &types.GenesisState{
-
-				// this line is used by starport scaffolding # types/genesis/validField
+				Params:        types.DefaultParams(),
+				AddressStates: []types.GenesisAddressState{},
 			},
 			valid: true,
+		},
+		{
+			desc: "invalid address in address state",
+			genState: &types.GenesisState{
+				Params: types.DefaultParams(),
+				AddressStates: []types.GenesisAddressState{
+					{Address: "invalid", State: types.AddressState{}},
+				},
+			},
+			valid: false,
 		},
 		// this line is used by starport scaffolding # types/genesis/testcase
 	}

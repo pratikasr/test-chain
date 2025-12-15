@@ -12,7 +12,7 @@ import (
 )
 
 func setupMsgServer(t testing.TB) (keeper.Keeper, types.MsgServer, context.Context) {
-	k, ctx := keepertest.FaucetKeeper(t)
+	k, ctx, _, _ := keepertest.FaucetKeeper(t)
 	return k, keeper.NewMsgServerImpl(k), ctx
 }
 
