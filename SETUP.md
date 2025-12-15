@@ -467,4 +467,82 @@ The faucet module has the following default parameters:
 - `maxPerAddress`: 10,000,000 stake 
 - `running`: false (can be enabled via governance)
 
-These parameters can be modified via governance proposals using:
+These parameters can be modified via governance proposals using the `MsgUpdateParams` message.
+
+### Governance: Updating Faucet Parameters
+
+A sample governance proposal file `faucet_params_proposal.json` is provided in the project root. It updates the faucet params via `MsgUpdateParams`.
+
+**1. Inspect the proposal file**
+
+```bash
+cat faucet_params_proposal.json
+```
+
+Example contents:
+
+```json
+{
+  "messages": [
+    {
+      "@type": "/testchain.faucet.MsgUpdateParams",
+      "authority": "zig10d07y265gmmuvt4z0w9aw880jnsr700jmgkh5m",
+      "params": {
+        "maxPerAddress": "20000000",
+        "maxPerRequest": "2000000"
+      }
+    }
+  ],
+  "metadata": "",
+  "deposit": "10000000stake",
+  "title": "Update faucet params",
+  "summary": "Increase faucet limits to 2 stake per request and 20 stake per address."
+}
+```
+
+**2. Submit the proposal (from the validator account)**
+
+```bash
+testchaind tx gov submit-proposal faucet_params_proposal.json \
+  --from validator \
+  --keyring-backend test \
+  --chain-id testchain-local-1 \
+  -y
+```
+
+**3. Vote on the proposal**
+
+```bash
+testchaind tx gov vote 1 yes \
+  --from validator \
+  --keyring-backend test \
+  --chain-id testchain-local-1 \
+  -y
+```
+
+**4. Wait for the (short) voting period to finish (~100 seconds as configured in genesis)**
+
+**5. Verify the proposal status**
+
+```bash
+testchaind query gov proposal 1
+```
+
+You should see the status as `PROPOSAL_STATUS_PASSED`.
+
+**6. Verify updated faucet params**
+
+```bash
+testchaind query faucet params
+```
+
+Expected updated values:
+
+```json
+{
+  "params": {
+    "maxPerAddress": "20000000",
+    "maxPerRequest": "2000000"
+  }
+}
+```
