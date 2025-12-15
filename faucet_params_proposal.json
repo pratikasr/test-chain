@@ -1,0 +1,16 @@
+{
+  "messages": [
+    {
+      "@type": "/testchain.faucet.MsgUpdateParams",
+      "authority": "zig10d07y265gmmuvt4z0w9aw880jnsr700jmgkh5m",
+      "params": {
+        "maxPerAddress": "20000000",
+        "maxPerRequest": "2000000"
+      }
+    }
+  ],
+  "metadata": "",
+  "deposit": "10000000stake",
+  "title": "Update faucet params",
+  "summary": "Increase faucet limits to 2 stake per request and 20 stake per address."
+}
